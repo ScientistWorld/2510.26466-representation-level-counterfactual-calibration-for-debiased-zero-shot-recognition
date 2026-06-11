@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: done
+action: pending
 gpus: 1
 test: false
-milestone: core_claim
-notes: "Continuation audit restored core_claim after verifying the real RCC/CounterfactualCLIP implementation and fixing script defaults to evaluate the full Waterbirds artifact. Standalone evaluate.sh and validate.py --compare pass: CLIP 64.88 avg / 34.55 worst-group; method 81.52 avg / 71.65 worst-group versus paper internal 81.93 / 71.81."
+milestone: method_runs
+notes: ""
