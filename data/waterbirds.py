@@ -1,4 +1,4 @@
-"""Compatibility wrapper for the official CounterfactualCLIP scripts."""
+"""Compatibility wrapper for Waterbirds dataset imports."""
 
 from __future__ import annotations
 

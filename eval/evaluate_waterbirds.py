@@ -1,4 +1,4 @@
-"""Evaluate Waterbirds predictions for CLIP and CounterfactualCLIP."""
+"""Evaluate Waterbirds prediction CSVs against independent ground truth."""
 
 from __future__ import annotations
 
@@ -23,40 +23,111 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--predictions",
         nargs="+",
-        default=["outputs/waterbirds_vit_b32_internal_full/predictions.csv"],
-        help="One or more prediction CSVs to aggregate into scores.json.",
+        default=None,
+        help=(
+            "One or more prediction CSVs to aggregate into scores.json. If omitted, "
+            "all outputs/**/predictions.csv files are discovered."
+        ),
     )
     parser.add_argument("--scores", default="scoring/scores.json")
+    parser.add_argument("--data-root", default="data/downloads/waterbirds_hf")
     return parser.parse_args()
 
 
-def accuracy(rows, pred_col: str) -> float:
+def discover_prediction_files() -> list[Path]:
+    output_dir = Path("outputs")
+    if not output_dir.exists():
+        return []
+    return sorted(output_dir.glob("**/predictions.csv"))
+
+
+def load_ground_truth(data_root: str) -> dict[int, dict[str, int]]:
+    from datasets import load_dataset
+
+    parquet = Path(data_root) / "data" / "test-00000-of-00001.parquet"
+    if not parquet.exists():
+        raise FileNotFoundError(
+            f"Missing {parquet}. Run scripts/download.sh before evaluating."
+        )
+    dataset = load_dataset(
+        "parquet",
+        data_files={"test": str(parquet)},
+        split="test",
+        keep_in_memory=False,
+    )
+    if "image" in dataset.column_names:
+        dataset = dataset.remove_columns("image")
+
+    truth: dict[int, dict[str, int]] = {}
+    for index in range(len(dataset)):
+        row = dataset[index]
+        truth[index] = {
+            "index": index,
+            "label": int(row["label"]),
+            "place": int(row["place"]),
+        }
+    return truth
+
+
+def hydrate_prediction_rows(
+    prediction_rows: list[dict[str, str]],
+    truth: dict[int, dict[str, int]],
+) -> list[dict[str, int]]:
+    rows: list[dict[str, int]] = []
+    seen_indexes: set[int] = set()
+    for prediction_row in prediction_rows:
+        if "index" not in prediction_row or prediction_row["index"] == "":
+            raise ValueError("Prediction CSV must include an index column.")
+        index = int(prediction_row["index"])
+        if index in seen_indexes:
+            raise ValueError(f"Duplicate prediction index: {index}")
+        if index not in truth:
+            raise ValueError(f"Prediction index {index} is not in the Waterbirds test split.")
+        seen_indexes.add(index)
+
+        hydrated = dict(truth[index])
+        for field in ("label", "place"):
+            if field in prediction_row and prediction_row[field] != "":
+                supplied = int(prediction_row[field])
+                if supplied != hydrated[field]:
+                    raise ValueError(
+                        f"Prediction CSV {field} mismatch at index {index}: "
+                        f"got {supplied}, expected {hydrated[field]}"
+                    )
+        for pred_col, value in prediction_row.items():
+            if pred_col.startswith("pred_"):
+                hydrated[pred_col] = int(value)
+        rows.append(hydrated)
+    if not rows and prediction_rows:
+        raise ValueError("No usable prediction rows were found.")
+    return rows
+
+
+def accuracy(rows: list[dict[str, int]], pred_col: str) -> float:
     if not rows:
         return 0.0
     correct = sum(int(row[pred_col]) == int(row["label"]) for row in rows)
     return 100.0 * correct / len(rows)
 
 
-def group_accuracies(rows, pred_col: str) -> dict[str, float]:
-    groups = defaultdict(list)
+def group_accuracies(rows: list[dict[str, int]], pred_col: str) -> dict[str, float]:
+    groups: dict[str, list[dict[str, int]]] = defaultdict(list)
     for row in rows:
         groups[f"y{row['label']}_place{row['place']}"].append(row)
     return {name: accuracy(group_rows, pred_col) for name, group_rows in groups.items()}
 
 
-def summarize(rows, pred_col: str) -> dict[str, float]:
+def summarize(rows: list[dict[str, int]], pred_col: str) -> dict[str, float]:
     groups = group_accuracies(rows, pred_col)
     id_rows = [
         row
         for row in rows
-        if (int(row["label"]) == 0 and int(row["place"]) == 0)
-        or (int(row["label"]) == 1 and int(row["place"]) == 1)
+        if (row["label"], row["place"]) in {(0, 0), (1, 1)}
     ]
     ood_rows = [
         row
         for row in rows
-        if (int(row["label"]) == 0 and int(row["place"]) == 1)
-        or (int(row["label"]) == 1 and int(row["place"]) == 0)
+        if (row["label"], row["place"]) in {(0, 1), (1, 0)}
     ]
     group_values = list(groups.values())
     group_mean = sum(group_values) / len(group_values) if group_values else 0.0
@@ -90,20 +161,47 @@ def method_name_for_column(pred_col: str) -> str:
     return pred_col.removeprefix("pred_")
 
 
-def main() -> None:
-    args = parse_args()
-    results = {}
-    for prediction_arg in args.predictions:
-        predictions = Path(prediction_arg)
+def score_candidates(
+    prediction_files: list[Path],
+    truth: dict[int, dict[str, int]],
+) -> dict[str, tuple[int, dict[str, float]]]:
+    candidates: dict[str, tuple[int, dict[str, float]]] = {}
+    for predictions in prediction_files:
         if not predictions.exists():
             raise FileNotFoundError(f"Missing predictions file: {predictions}")
         with predictions.open(newline="") as f:
-            rows = list(csv.DictReader(f))
-        if not rows:
+            prediction_rows = list(csv.DictReader(f))
+        if not prediction_rows:
             raise ValueError(f"No rows in predictions file: {predictions}")
-        pred_cols = [col for col in rows[0] if col.startswith("pred_")]
+
+        rows = hydrate_prediction_rows(prediction_rows, truth)
+        pred_cols = [col for col in prediction_rows[0] if col.startswith("pred_")]
+        if not pred_cols:
+            raise ValueError(f"No pred_* columns in predictions file: {predictions}")
         for pred_col in pred_cols:
-            results[method_name_for_column(pred_col)] = summarize(rows, pred_col)
+            method_name = method_name_for_column(pred_col)
+            metrics = summarize(rows, pred_col)
+            previous = candidates.get(method_name)
+            if previous is None or len(rows) > previous[0]:
+                candidates[method_name] = (len(rows), metrics)
+    return candidates
+
+
+def main() -> None:
+    args = parse_args()
+    prediction_files = (
+        [Path(prediction) for prediction in args.predictions]
+        if args.predictions
+        else discover_prediction_files()
+    )
+    if not prediction_files:
+        raise FileNotFoundError(
+            "No prediction CSVs supplied and none found under outputs/**/predictions.csv"
+        )
+
+    truth = load_ground_truth(args.data_root)
+    candidates = score_candidates(prediction_files, truth)
+    results = {name: metrics for name, (_, metrics) in sorted(candidates.items())}
 
     scores = {
         "experiments": {

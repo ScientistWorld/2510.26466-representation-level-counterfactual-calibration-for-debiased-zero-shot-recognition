@@ -25,7 +25,7 @@ mkdir -p data/downloads/openclip/laion-vit-b32
 [ -s data/downloads/waterbirds_hf/data/test-00000-of-00001.parquet ] || \
   curl -L --fail --retry 3 \
     -o data/downloads/waterbirds_hf/data/test-00000-of-00001.parquet \
-    https://huggingface.co/datasets/grodino/waterbirds/resolve/main/data/test-00000-of-00001.parquet
+    https://huggingface.co/datasets/salman53/waterbirds/resolve/main/data/test-00000-of-00001.parquet
 
 [ -s data/downloads/openclip/laion-vit-b32/open_clip_pytorch_model.bin ] || \
   curl -L --fail --retry 3 \

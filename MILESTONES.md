@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-11 15:49] - core_claim_plus
+- Completed final verification of the research-gym packaging.
+- Fixed the public evaluator so it hydrates Waterbirds labels and group attributes from the downloaded dataset instead of trusting method-emitted label columns.
+- Replaced a non-portable Waterbirds download URL with a verified public Hugging Face mirror.
+- Re-ran `python validate.py --compare`; scoring, import separation, shared-path, and train/test checks passed.
+
 ### [2026-06-11 15:46] - core_claim_plus
 - Completed packaging audit pass after the full Waterbirds runs.
 - Extended `scores.json` to include the declared context-preservation and shortcut-reliance metrics derived from prediction artifacts.

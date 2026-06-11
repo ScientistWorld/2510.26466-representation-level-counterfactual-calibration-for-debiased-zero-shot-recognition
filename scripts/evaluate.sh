@@ -15,8 +15,9 @@
 # This file is read by the system for automated comparison.
 #
 # Example usage:
-#   ./evaluate.sh <method_and_run_name>                             # evaluate with defaults
-#   ./evaluate.sh <method_and_run_name> checkpoints/epoch_10.pt     # evaluate a specific checkpoint
+#   bash scripts/evaluate.sh                                        # discover outputs/**/predictions.csv
+#   bash scripts/evaluate.sh outputs/run_a/predictions.csv          # evaluate one artifact
+#   bash scripts/evaluate.sh outputs/run_a/predictions.csv outputs/run_b/predictions.csv
 #
 # Called from run.sh after training, or independently.
 
@@ -27,11 +28,10 @@ cd /home/user
 mkdir -p scoring
 
 if [ "$#" -gt 0 ]; then
-  predictions=("$@")
+  python eval/evaluate_waterbirds.py \
+    --predictions "$@" \
+    --scores scoring/scores.json
 else
-  predictions=(outputs/waterbirds_vit_b32_internal_full/predictions.csv)
+  python eval/evaluate_waterbirds.py \
+    --scores scoring/scores.json
 fi
-
-python eval/evaluate_waterbirds.py \
-  --predictions "${predictions[@]}" \
-  --scores scoring/scores.json
