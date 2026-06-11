@@ -26,8 +26,12 @@ cd /home/user
 
 mkdir -p scoring
 
-PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal_full/predictions.csv}"
+if [ "$#" -gt 0 ]; then
+  predictions=("$@")
+else
+  predictions=(outputs/waterbirds_vit_b32_internal_full/predictions.csv)
+fi
 
 python eval/evaluate_waterbirds.py \
-  --predictions "$PREDICTIONS" \
+  --predictions "${predictions[@]}" \
   --scores scoring/scores.json

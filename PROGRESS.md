@@ -9,6 +9,7 @@
 - `scripts/download.sh` fetched and can reproduce the Waterbirds test parquet and LAION ViT-B/32 checkpoint from verified Hugging Face URLs.
 - The full Waterbirds ViT-B/32 internal-context reproduction ran end-to-end on all 5,794 test images and `python validate.py --compare` passes.
 - Post-handoff audit confirmed the existing `scores.json` regenerates from `outputs/waterbirds_vit_b32_internal_full/predictions.csv`, not from copied paper values.
+- `method/run_waterbirds.py` now supports both the paper's internal-context (`inner_cz`) and virtual-context (`virtual_cz`) variants while reusing extracted PRS features.
 
 ## Results
 
@@ -22,10 +23,12 @@
   - CounterfactualCLIP internal context: 81.52% average accuracy, 71.65% worst-group accuracy.
 - These match the paper's ViT-B/32 Waterbirds trend and are numerically close to the reported internal-context result of 81.93% average accuracy and 71.81% worst-group accuracy.
 - Group-wise scores also align with the paper: CLIP reproduces Table 8 almost exactly, and the internal-context method improves the minority groups from 34.55% to 78.89% for landbirds on water and from 59.03% to 71.65% for waterbirds on land.
+- A follow-up job is prepared to run the paper's virtual-context variant on the same full Waterbirds ViT-B/32 features and aggregate both internal and virtual results into `scores.json`.
 
 ## Remaining
 
-- Expand to COCO-GB, UrbanCars, NICO, or the external/virtual context variants to cover more of the paper beyond the core Waterbirds claim.
+- Await the virtual-context Waterbirds job. If it completes successfully and still supports the claim, update to `core_claim_plus`.
+- Expand to COCO-GB, UrbanCars, NICO, or the external-context variant to cover more of the paper beyond Waterbirds.
 
 ## Issues
 

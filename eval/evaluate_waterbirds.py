@@ -21,7 +21,9 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--predictions",
-        default="outputs/waterbirds_vit_b32_internal/predictions.csv",
+        nargs="+",
+        default=["outputs/waterbirds_vit_b32_internal_full/predictions.csv"],
+        help="One or more prediction CSVs to aggregate into scores.json.",
     )
     parser.add_argument("--scores", default="scoring/scores.json")
     return parser.parse_args()
@@ -53,24 +55,32 @@ def summarize(rows, pred_col: str) -> dict[str, float]:
     return summary
 
 
+def method_name_for_column(pred_col: str) -> str:
+    if pred_col == "pred_clip":
+        return "clip_vit_b32"
+    suffix = pred_col.removeprefix("pred_counterfactualclip_")
+    return f"counterfactualclip_{suffix}_vit_b32"
+
+
 def main() -> None:
     args = parse_args()
-    predictions = Path(args.predictions)
-    if not predictions.exists():
-        raise FileNotFoundError(f"Missing predictions file: {predictions}")
-    with predictions.open(newline="") as f:
-        rows = list(csv.DictReader(f))
+    results = {}
+    for prediction_arg in args.predictions:
+        predictions = Path(prediction_arg)
+        if not predictions.exists():
+            raise FileNotFoundError(f"Missing predictions file: {predictions}")
+        with predictions.open(newline="") as f:
+            rows = list(csv.DictReader(f))
+        if not rows:
+            raise ValueError(f"No rows in predictions file: {predictions}")
+        pred_cols = [col for col in rows[0] if col.startswith("pred_")]
+        for pred_col in pred_cols:
+            results[method_name_for_column(pred_col)] = summarize(rows, pred_col)
 
     scores = {
         "experiments": {
             "waterbirds_context_shift": {
-                "results": {
-                    "clip_vit_b32": summarize(rows, "pred_clip"),
-                    "counterfactualclip_internal_vit_b32": summarize(
-                        rows,
-                        "pred_counterfactualclip_internal",
-                    ),
-                }
+                "results": results
             }
         }
     }

@@ -32,6 +32,7 @@ from CLIP_utils.factory import create_model_and_transforms, get_tokenizer  # noq
 from CLIP_utils.template.openai_templates import OPENAI_IMAGENET_TEMPLATES  # noqa: E402
 from class_text import DATASET_CLASS_NAMES  # noqa: E402
 from counterfactualCLIP.factory import process_batch  # noqa: E402
+from counterfactualCLIP.virtual_scene import SCENE_LIST  # noqa: E402
 from prs_hook import hook_prs_logger  # noqa: E402
 
 
@@ -43,7 +44,18 @@ def parse_args() -> argparse.Namespace:
         default="data/downloads/openclip/laion-vit-b32/open_clip_pytorch_model.bin",
     )
     parser.add_argument("--output-dir", default="outputs/waterbirds_vit_b32_internal")
+    parser.add_argument(
+        "--feature-path",
+        default=None,
+        help="Optional existing PRS feature file to score instead of extracting again.",
+    )
     parser.add_argument("--model", default="ViT-B-32")
+    parser.add_argument(
+        "--scene-type",
+        choices=["inner_cz", "virtual_cz"],
+        default="inner_cz",
+        help="Counterfactual context source from the paper.",
+    )
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--score-batch-size", type=int, default=128)
     parser.add_argument("--max-samples", type=int, default=None)
@@ -88,9 +100,10 @@ def create_text_embeddings(model, model_name: str, device: torch.device) -> torc
 def save_features(args: argparse.Namespace, model, preprocess, device: torch.device) -> Path:
     output_dir = Path(args.output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
-    feature_path = output_dir / "features.h5"
+    feature_path = Path(args.feature_path) if args.feature_path else output_dir / "features.h5"
     if feature_path.exists() and not args.force_extract:
         return feature_path
+    feature_path.parent.mkdir(parents=True, exist_ok=True)
 
     dataset = WaterbirdsHFDataset(
         args.data_root,
@@ -158,16 +171,34 @@ def save_features(args: argparse.Namespace, model, preprocess, device: torch.dev
 
 
 @torch.no_grad()
-def score_features(args: argparse.Namespace, feature_path: Path, device: torch.device) -> Path:
+def create_virtual_scene_embeddings(model, model_name: str, device: torch.device) -> torch.Tensor:
+    tokenizer = get_tokenizer(model_name)
+    scene_text = SCENE_LIST["waterbirds"]
+    embeddings = []
+    for start in range(0, len(scene_text), 200):
+        tokens = tokenizer(scene_text[start : start + 200]).to(device)
+        batch_embeddings = model.encode_text(tokens)
+        embeddings.append(F.normalize(batch_embeddings, dim=-1))
+    return torch.cat(embeddings, dim=0)
+
+
+@torch.no_grad()
+def score_features(args: argparse.Namespace, feature_path: Path, model, device: torch.device) -> Path:
     output_dir = Path(args.output_dir)
     prediction_path = output_dir / "predictions.csv"
+    virtual_scene_embeddings = None
+    if args.scene_type == "virtual_cz":
+        virtual_scene_embeddings = create_virtual_scene_embeddings(model, args.model, device)
+
     method_args = SimpleNamespace(
         lam_hat=args.lam_hat,
         alpha=args.alpha,
-        scene_type="inner_cz",
+        scene_type=args.scene_type,
         select_scene_num=args.select_scene_num,
-        virtual_scene_embeddings=None,
+        virtual_scene_embeddings=virtual_scene_embeddings,
     )
+    method_name = args.scene_type.replace("_cz", "")
+    pred_column = f"pred_counterfactualclip_{method_name}"
     rows = []
     with h5py.File(feature_path, "r") as h5:
         text_embeddings = torch.from_numpy(h5["text_embeddings"][:]).to(device)
@@ -207,7 +238,7 @@ def score_features(args: argparse.Namespace, feature_path: Path, device: torch.d
                         "label": int(label),
                         "place": int(place),
                         "pred_clip": int(clip_pred[offset]),
-                        "pred_counterfactualclip_internal": int(rcc_pred[offset]),
+                        pred_column: int(rcc_pred[offset]),
                     }
                 )
 
@@ -230,7 +261,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model, preprocess = build_model(args, device)
     feature_path = save_features(args, model, preprocess, device)
-    prediction_path = score_features(args, feature_path, device)
+    prediction_path = score_features(args, feature_path, model, device)
     print(f"Wrote predictions to {prediction_path}")
 
 

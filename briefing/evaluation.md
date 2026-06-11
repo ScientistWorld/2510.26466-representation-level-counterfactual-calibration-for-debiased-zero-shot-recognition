@@ -14,7 +14,7 @@ This evaluation is method-agnostic: it measures whether a zero-shot vision-langu
 
 Use the frozen CLIP zero-shot baseline as the main comparison point. For the cleanly identifiable paper-reported ViT-B/16 settings, CLIP reports 77.20% average and 50.93% worst-group accuracy on Waterbirds; 88.70% average and a 6.20% gender gap on COCO-GB v1; and 63.07% average, 37.20% background-shift, and 70.00% co-object-shift accuracy on UrbanCars.
 
-The paper's reported targets for its best ViT-B/16 variants are 89.47% Waterbirds average accuracy, 82.71% Waterbirds worst-group accuracy, 91.40% COCO-GB average accuracy, 0.80% COCO-GB gender gap, 71.87% UrbanCars average accuracy, 48.00% UrbanCars background-shift accuracy, and 78.00% UrbanCars co-object-shift accuracy. Efficiency targets should compare against the reported per-image overheads for representation-level variants, which are around +0.0023 to +0.0033 GFLOPs on ViT-B/16 at M=100.
+The paper's reported targets for its best ViT-B/16 variants are 89.47% Waterbirds average accuracy and 82.71% Waterbirds worst-group accuracy; these two Waterbirds maxima come from different context-source variants. The paper also reports 91.40% COCO-GB average accuracy, 0.80% COCO-GB gender gap, 71.87% UrbanCars average accuracy, 48.00% UrbanCars background-shift accuracy, and 78.00% UrbanCars co-object-shift accuracy. Efficiency targets should compare against the reported per-image overheads for representation-level variants, which are around +0.0023 to +0.0033 GFLOPs on ViT-B/16 at M=100.
 
 ## Evaluation Protocol
 
