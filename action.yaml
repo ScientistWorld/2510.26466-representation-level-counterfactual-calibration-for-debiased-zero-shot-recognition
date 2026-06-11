@@ -1,7 +1,6 @@
-# This iteration submits split evaluation jobs when action is 'submit'.
-# Once action is set, STOP immediately after committing.
-action: submit
+# This iteration is complete. The system reads this file after the turn.
+action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Run evaluate_train.sh and evaluate_test.sh against discovered final Waterbirds prediction artifacts; populate scores_train/test.json for result audit."
+notes: "Hash-stratified Waterbirds train/test split; 30 train metrics and 30 test metrics over 3 methods; worst-group train/test gaps are +2.28 pp for CLIP, -1.09 pp internal, -0.78 pp virtual; no nulls, saturation, or byte-identical split collapse."
