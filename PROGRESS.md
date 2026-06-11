@@ -10,7 +10,7 @@
 
 ## Results
 
-- No reproduced scores yet. The next submitted GPU job will run a 256-sample Waterbirds smoke test and write `scoring/scores.json`.
+- No reproduced scores yet. Job `b0a6d5a8-7d8` reached Python startup but failed before method execution because the official tokenizer dependency `regex` was missing from `environment/setup.sh`.
 
 ## Remaining
 
@@ -22,6 +22,7 @@
 
 - The cloned official repository includes optional loaders for datasets not packaged in this workspace. Lightweight compatibility shims were added under `data/` so imports are valid while the runnable target remains Waterbirds.
 - The paper reports many ViT-B/16 results; the first runnable path uses ViT-B/32 because the official README provides Waterbirds hyperparameters for that backbone and the LAION checkpoint is small enough for a quick smoke job.
+- Fixed missing `regex` package after the first smoke job failed at import time.
 
 ## Deviations from Paper
 

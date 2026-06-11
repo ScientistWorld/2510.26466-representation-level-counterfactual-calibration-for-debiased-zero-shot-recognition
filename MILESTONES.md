@@ -21,5 +21,9 @@
 - Downloaded the public Waterbirds test parquet and LAION ViT-B/32 checkpoint into `data/downloads/`.
 - Prepared a GPU smoke job on a 256-sample Waterbirds subset; milestone remains `none` until that job completes successfully.
 
+### [2026-06-11 14:10] - none
+- Job `b0a6d5a8-7d8` failed before running the method because `regex` was missing from the container setup.
+- Added `regex` to `environment/setup.sh` and prepared a resubmission of the same smoke test.
+
 ## Stop Justification
 - Not stopped.

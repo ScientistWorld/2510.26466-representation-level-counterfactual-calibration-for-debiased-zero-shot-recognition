@@ -22,4 +22,4 @@ uv pip install --system \
 
 uv pip install --system \
   numpy h5py pandas pillow opencv-python-headless scikit-image scikit-learn \
-  matplotlib tqdm einops ftfy huggingface-hub timm datasets pyarrow
+  matplotlib tqdm einops ftfy regex huggingface-hub timm datasets pyarrow
