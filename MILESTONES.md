@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-11 15:46] - core_claim_plus
+- Completed packaging audit pass after the full Waterbirds runs.
+- Extended `scores.json` to include the declared context-preservation and shortcut-reliance metrics derived from prediction artifacts.
+- Re-ran `python validate.py --compare`; scoring and method/eval separation checks passed.
+
 ### [2026-06-11 15:23] - core_claim_plus
 - Completed job `498d73a8-2e8`, running the paper's virtual-context CounterfactualCLIP variant on the full Waterbirds ViT-B/32 test split using cached PRS features.
 - Reproduced virtual-context CounterfactualCLIP at 83.55% average accuracy and 64.95% worst-group accuracy, close to the paper's 83.69% / 65.73% ViT-B/32 result.

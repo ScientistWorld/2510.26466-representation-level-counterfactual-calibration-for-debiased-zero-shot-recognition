@@ -13,6 +13,7 @@
 - Continuation audit confirmed `eval/` remains independent from `method/`, `scripts/evaluate.sh` works standalone, and the Waterbirds result is numerically aligned with the paper's ViT-B/32 table.
 - `method/run_waterbirds.py` now supports both the paper's internal-context (`inner_cz`) and virtual-context (`virtual_cz`) variants while reusing extracted PRS features.
 - The full Waterbirds ViT-B/32 virtual-context reproduction ran end-to-end and `python validate.py --compare` passes with CLIP, internal-context, and virtual-context results in one score file.
+- `eval/evaluate_waterbirds.py` now writes all Waterbirds metrics declared in `reference.json`, including familiar-context accuracy, shifted-context accuracy, context gap, and group-accuracy standard deviation.
 
 ## Results
 
@@ -30,6 +31,7 @@
   - CounterfactualCLIP virtual context: 83.55% average accuracy, 64.95% worst-group accuracy.
 - These are close to the paper's reported ViT-B/32 virtual-context result of 83.69% average accuracy and 65.73% worst-group accuracy.
 - Group-wise virtual-context scores also align with the paper: 90.55% landbird/land, 82.97% landbird/water, 64.95% waterbird/land, and 79.60% waterbird/water.
+- The completed score surface also shows the paper's constraint side: CLIP has a 49.81 point familiar-vs-shifted context gap, while internal-context CounterfactualCLIP reduces it to 8.46 points and virtual-context CounterfactualCLIP reduces it to 9.15 points.
 - Continuation audit re-ran `python validate.py --compare` locally and restored `core_claim` after the handoff reset.
 - The final validation run passes with CLIP, internal-context, and virtual-context Waterbirds results in `scoring/scores.json`, reaching `core_claim_plus`.
 

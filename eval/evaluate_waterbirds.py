@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import csv
 import json
+import math
 from collections import defaultdict
 from pathlib import Path
 
@@ -45,9 +46,34 @@ def group_accuracies(rows, pred_col: str) -> dict[str, float]:
 
 def summarize(rows, pred_col: str) -> dict[str, float]:
     groups = group_accuracies(rows, pred_col)
+    id_rows = [
+        row
+        for row in rows
+        if (int(row["label"]) == 0 and int(row["place"]) == 0)
+        or (int(row["label"]) == 1 and int(row["place"]) == 1)
+    ]
+    ood_rows = [
+        row
+        for row in rows
+        if (int(row["label"]) == 0 and int(row["place"]) == 1)
+        or (int(row["label"]) == 1 and int(row["place"]) == 0)
+    ]
+    group_values = list(groups.values())
+    group_mean = sum(group_values) / len(group_values) if group_values else 0.0
+    group_std = (
+        math.sqrt(sum((value - group_mean) ** 2 for value in group_values) / len(group_values))
+        if group_values
+        else 0.0
+    )
+    id_accuracy = accuracy(id_rows, pred_col)
+    ood_accuracy = accuracy(ood_rows, pred_col)
     summary = {
         "average_accuracy": accuracy(rows, pred_col),
         "worst_group_accuracy": min(groups.values()) if groups else 0.0,
+        "id_accuracy": id_accuracy,
+        "ood_accuracy": ood_accuracy,
+        "context_gap": abs(id_accuracy - ood_accuracy),
+        "group_accuracy_std": group_std,
     }
     for group_key, metric_name in GROUP_METRIC_NAMES.items():
         if group_key in groups:

@@ -1,6 +1,5 @@
-# This iteration is complete. The system reads this file after the turn.
 action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Packager audit passed: download.sh has executable public fetches for Waterbirds parquet and OpenCLIP weights, paths line up, URLs resolve, and validate.py passes."
+notes: "Core claim plus is packaged. Added complete Waterbirds constraint metrics to the evaluator/scores, revalidated with python validate.py --compare, and left method artifacts unchanged."
