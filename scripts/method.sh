@@ -10,5 +10,22 @@ set -e
 
 cd /home/user
 
-# TODO: run the paper's method
-# TODO: call scripts/evaluate.sh to score
+MAX_SAMPLES="${MAX_SAMPLES:-}"
+BATCH_SIZE="${BATCH_SIZE:-32}"
+SCORE_BATCH_SIZE="${SCORE_BATCH_SIZE:-128}"
+SELECT_SCENE_NUM="${SELECT_SCENE_NUM:-40}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/waterbirds_vit_b32_internal}"
+
+args=(
+  --batch-size "$BATCH_SIZE"
+  --score-batch-size "$SCORE_BATCH_SIZE"
+  --select-scene-num "$SELECT_SCENE_NUM"
+  --output-dir "$OUTPUT_DIR"
+)
+
+if [ -n "$MAX_SAMPLES" ]; then
+  args+=(--max-samples "$MAX_SAMPLES")
+fi
+
+python method/run_waterbirds.py "${args[@]}"
+bash scripts/evaluate.sh "$OUTPUT_DIR/predictions.csv"

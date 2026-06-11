@@ -18,7 +18,10 @@ set -e
 
 cd /home/user
 
-# TODO: implement full reproduction pipeline
-# e.g.:
-#   bash scripts/baseline.sh
-#   bash scripts/method.sh
+MAX_SAMPLES="${MAX_SAMPLES:-}"
+BATCH_SIZE="${BATCH_SIZE:-32}"
+SCORE_BATCH_SIZE="${SCORE_BATCH_SIZE:-128}"
+SELECT_SCENE_NUM="${SELECT_SCENE_NUM:-40}"
+
+export MAX_SAMPLES BATCH_SIZE SCORE_BATCH_SIZE SELECT_SCENE_NUM
+bash scripts/method.sh

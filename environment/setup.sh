@@ -16,4 +16,10 @@
 
 set -e
 
-# uv pip install --system <packages>
+uv pip install --system \
+  torch==2.3.1 torchvision==0.18.1 \
+  --index-url https://download.pytorch.org/whl/cu121
+
+uv pip install --system \
+  numpy h5py pandas pillow opencv-python-headless scikit-image scikit-learn \
+  matplotlib tqdm einops ftfy huggingface-hub timm datasets pyarrow

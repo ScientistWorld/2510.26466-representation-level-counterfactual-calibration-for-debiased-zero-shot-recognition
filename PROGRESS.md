@@ -2,19 +2,26 @@
 
 ## What Works
 
-<!-- What has been successfully reproduced so far. -->
+- The workspace now contains the official CounterfactualCLIP implementation under `method/official_rcc`.
+- `method/run_waterbirds.py` wraps the paper's actual representation-level procedure: PRS feature extraction, background/object embedding construction, internal counterfactual context selection, and TDE fusion.
+- `eval/evaluate_waterbirds.py` scores only prediction artifacts and does not import from `method/`.
+- `scripts/download.sh` fetched and can reproduce the Waterbirds test parquet and LAION ViT-B/32 checkpoint from verified Hugging Face URLs.
+- `python validate.py --reference-only` passes.
 
 ## Results
 
-<!-- Reproduced numbers compared to the paper's reported numbers. -->
+- No reproduced scores yet. The next submitted GPU job will run a 256-sample Waterbirds smoke test and write `scoring/scores.json`.
 
 ## Remaining
 
-<!-- What still needs to be done to reach higher milestones. -->
+- Run the GPU smoke job to verify the end-to-end method pipeline.
+- If the smoke job succeeds, run a larger or full Waterbirds test-split evaluation to assess the core claim against the paper's average and worst-group accuracy trend.
+- Expand to COCO-GB or UrbanCars if budget remains after Waterbirds.
 
 ## Issues
 
-<!-- Blockers, bugs, or difficulties encountered. -->
+- The cloned official repository includes optional loaders for datasets not packaged in this workspace. Lightweight compatibility shims were added under `data/` so imports are valid while the runnable target remains Waterbirds.
+- The paper reports many ViT-B/16 results; the first runnable path uses ViT-B/32 because the official README provides Waterbirds hyperparameters for that backbone and the LAION checkpoint is small enough for a quick smoke job.
 
 ## Deviations from Paper
 
@@ -35,3 +42,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
+- First submitted job is scaled to 256 Waterbirds test samples for a one-hour smoke test. The algorithm is unchanged; only the number of evaluated images is reduced.
+- Initial reproduction uses the paper's internal-context CounterfactualCLIP variant on ViT-B/32 rather than the ViT-B/16 headline table. This follows the official README's Waterbirds ViT-B/32 command and keeps the first job lightweight.

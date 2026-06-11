@@ -17,4 +17,5 @@ set -e
 
 cd /home/user
 
-# TODO: run baseline
+PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal/predictions.csv}"
+bash scripts/evaluate.sh "$PREDICTIONS"

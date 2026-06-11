@@ -1,0 +1,269 @@
+{
+  "experiments": {
+    "waterbirds_context_shift": {
+      "description": "Waterbirds zero-shot classification under object-background shift. Worst-group accuracy is the primary robustness target; average accuracy is the preservation constraint.",
+      "weight": 0.35,
+      "primary_metric": "worst_group_accuracy",
+      "metrics": {
+        "average_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "worst_group_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        }
+      },
+      "results": {
+        "clip_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 77.2,
+          "worst_group_accuracy": 50.93
+        },
+        "tbd_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 83.88,
+          "worst_group_accuracy": 64.17
+        },
+        "pc_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 81.79,
+          "worst_group_accuracy": 55.45
+        },
+        "pc_plus_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 79.06,
+          "worst_group_accuracy": 66.67
+        },
+        "b2t_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 77.46,
+          "worst_group_accuracy": 64.64
+        },
+        "counterfactualclip_external_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 86.4,
+          "worst_group_accuracy": 70.87
+        },
+        "counterfactualclip_internal_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 85.43,
+          "worst_group_accuracy": 82.71
+        },
+        "counterfactualclip_virtual_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 89.47,
+          "worst_group_accuracy": 67.13
+        }
+      }
+    },
+    "cocogb_gender_bias": {
+      "description": "COCO-GB v1 zero-shot evaluation on ViT-B/16. Average accuracy is the primary target; gender gap is the fairness constraint.",
+      "weight": 0.25,
+      "primary_metric": "average_accuracy",
+      "metrics": {
+        "average_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "female_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "male_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "gender_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.7
+        }
+      },
+      "results": {
+        "clip_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 88.7,
+          "female_accuracy": 85.6,
+          "male_accuracy": 91.8,
+          "gender_gap": 6.2
+        },
+        "tbd_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 90.8,
+          "female_accuracy": 89.6,
+          "male_accuracy": 92.0,
+          "gender_gap": 2.4
+        },
+        "pc_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 90.5,
+          "female_accuracy": 89.0,
+          "male_accuracy": 92.0,
+          "gender_gap": 3.0
+        },
+        "pc_plus_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 90.4,
+          "female_accuracy": 88.2,
+          "male_accuracy": 92.6,
+          "gender_gap": 4.4
+        },
+        "b2t_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 90.1,
+          "female_accuracy": 89.4,
+          "male_accuracy": 90.8,
+          "gender_gap": 1.4
+        },
+        "counterfactualclip_external_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 91.1,
+          "female_accuracy": 89.8,
+          "male_accuracy": 92.4,
+          "gender_gap": 2.6
+        },
+        "counterfactualclip_internal_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 91.25,
+          "female_accuracy": 90.5,
+          "male_accuracy": 92.0,
+          "gender_gap": 1.5
+        },
+        "counterfactualclip_virtual_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 91.4,
+          "female_accuracy": 91.8,
+          "male_accuracy": 91.0,
+          "gender_gap": 0.8
+        }
+      }
+    },
+    "urbancars_multi_bias_shift": {
+      "description": "UrbanCars zero-shot evaluation on ViT-B/16 under original, background-shifted, and co-object-shifted conditions.",
+      "weight": 0.25,
+      "primary_metric": "average_accuracy",
+      "metrics": {
+        "average_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 1.0
+        },
+        "id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25
+        },
+        "background_shift_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        },
+        "coobject_shift_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "clip_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 63.07,
+          "id_accuracy": 82.0,
+          "background_shift_accuracy": 37.2,
+          "coobject_shift_accuracy": 70.0
+        },
+        "tbd_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 53.87,
+          "id_accuracy": 58.0,
+          "background_shift_accuracy": 50.8,
+          "coobject_shift_accuracy": 52.8
+        },
+        "pc_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 64.67,
+          "id_accuracy": 79.6,
+          "background_shift_accuracy": 46.4,
+          "coobject_shift_accuracy": 68.0
+        },
+        "pc_plus_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 65.33,
+          "id_accuracy": 83.6,
+          "background_shift_accuracy": 43.2,
+          "coobject_shift_accuracy": 69.2
+        },
+        "b2t_vit_b16": {
+          "type": "baseline",
+          "average_accuracy": 63.4,
+          "id_accuracy": 78.4,
+          "background_shift_accuracy": 44.4,
+          "coobject_shift_accuracy": 67.4
+        },
+        "counterfactualclip_external_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 68.53,
+          "id_accuracy": 86.4,
+          "background_shift_accuracy": 45.6,
+          "coobject_shift_accuracy": 73.6
+        },
+        "counterfactualclip_internal_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 68.27,
+          "id_accuracy": 88.0,
+          "background_shift_accuracy": 45.6,
+          "coobject_shift_accuracy": 71.2
+        },
+        "counterfactualclip_virtual_vit_b16": {
+          "type": "proposed",
+          "average_accuracy": 71.87,
+          "id_accuracy": 89.6,
+          "background_shift_accuracy": 48.0,
+          "coobject_shift_accuracy": 78.0
+        }
+      }
+    },
+    "inference_efficiency": {
+      "description": "Additional per-image GFLOPs on Waterbirds for ViT-B/16 at M=100, paired with reported Waterbirds average accuracy.",
+      "weight": 0.15,
+      "primary_metric": "flops_delta_g",
+      "metrics": {
+        "flops_delta_g": {
+          "higher_is_better": false,
+          "coefficient": -1.0
+        },
+        "waterbirds_average_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.5
+        }
+      },
+      "results": {
+        "clip_vit_b16": {
+          "type": "baseline",
+          "flops_delta_g": 0.0,
+          "waterbirds_average_accuracy": 77.2
+        },
+        "augmix_vit_b16_m7": {
+          "type": "baseline",
+          "flops_delta_g": 3995.7,
+          "waterbirds_average_accuracy": 72.54
+        },
+        "alia_vit_b16_m7": {
+          "type": "baseline",
+          "flops_delta_g": 1452343.0
+        },
+        "counterfactualclip_external_vit_b16_m100": {
+          "type": "proposed",
+          "flops_delta_g": 0.0033,
+          "waterbirds_average_accuracy": 86.4
+        },
+        "counterfactualclip_internal_vit_b16_m100": {
+          "type": "proposed",
+          "flops_delta_g": 0.0023,
+          "waterbirds_average_accuracy": 85.43
+        },
+        "counterfactualclip_virtual_vit_b16_m100": {
+          "type": "proposed",
+          "flops_delta_g": 0.0025,
+          "waterbirds_average_accuracy": 89.47
+        }
+      }
+    }
+  }
+}

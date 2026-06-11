@@ -13,8 +13,11 @@ set -e
 
 cd /home/user
 
-# Example: train a model
-python method/train.py --epochs 10 --lr 0.001
+# GPU smoke run: execute the paper's CounterfactualCLIP pipeline on a
+# bounded Waterbirds subset, then score the produced predictions.
+export MAX_SAMPLES="${MAX_SAMPLES:-256}"
+export BATCH_SIZE="${BATCH_SIZE:-16}"
+export SCORE_BATCH_SIZE="${SCORE_BATCH_SIZE:-64}"
+export SELECT_SCENE_NUM="${SELECT_SCENE_NUM:-32}"
 
-# Example: evaluate
-bash scripts/evaluate.sh checkpoints/best.pt
+bash scripts/method.sh

@@ -26,5 +26,8 @@ cd /home/user
 
 mkdir -p scoring
 
-# TODO: implement evaluation using code in eval/
-# Must write scoring/scores.json at the end
+PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal/predictions.csv}"
+
+python eval/evaluate_waterbirds.py \
+  --predictions "$PREDICTIONS" \
+  --scores scoring/scores.json
