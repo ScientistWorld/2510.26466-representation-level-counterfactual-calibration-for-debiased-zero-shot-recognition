@@ -53,8 +53,8 @@ def main() -> None:
         "experiments": {
             "waterbirds_context_shift": {
                 "results": {
-                    "clip_vit_b16": summarize(rows, "pred_clip"),
-                    "counterfactualclip_internal_vit_b16": summarize(
+                    "clip_vit_b32": summarize(rows, "pred_clip"),
+                    "counterfactualclip_internal_vit_b32": summarize(
                         rows,
                         "pred_counterfactualclip_internal",
                     ),

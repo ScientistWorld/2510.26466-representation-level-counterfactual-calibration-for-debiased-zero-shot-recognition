@@ -15,6 +15,7 @@ BATCH_SIZE="${BATCH_SIZE:-32}"
 SCORE_BATCH_SIZE="${SCORE_BATCH_SIZE:-128}"
 SELECT_SCENE_NUM="${SELECT_SCENE_NUM:-40}"
 OUTPUT_DIR="${OUTPUT_DIR:-outputs/waterbirds_vit_b32_internal}"
+FORCE_EXTRACT="${FORCE_EXTRACT:-}"
 
 args=(
   --batch-size "$BATCH_SIZE"
@@ -25,6 +26,10 @@ args=(
 
 if [ -n "$MAX_SAMPLES" ]; then
   args+=(--max-samples "$MAX_SAMPLES")
+fi
+
+if [ -n "$FORCE_EXTRACT" ]; then
+  args+=(--force-extract)
 fi
 
 python method/run_waterbirds.py "${args[@]}"

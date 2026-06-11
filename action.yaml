@@ -1,32 +1,5 @@
-# End-of-turn action file.
-# Edit this file before your turn ends to signal what the system should do next.
-#
-# Submit a GPU job:
-#   action: submit
-#   gpus: 1
-#   test: false
-#   milestone: method_runs
-#   notes: "First training run to verify the pipeline works end-to-end."
-#
-# Submit a quick test job (short time limit, for validation):
-#   action: submit
-#   gpus: 1
-#   test: true
-#   milestone: method_runs
-#   notes: "Quick smoke test to verify GPU training works."
-#
-# Submit a CPU-only job (gpus: 0, saves GPU budget):
-#   action: submit
-#   gpus: 0
-#   test: false
-#   milestone: method_runs
-#   notes: "Data preprocessing on CPU."
-#
-# Signal that you are done:
-#   action: done
-#   milestone: core_claim
-#   notes: "Reproduced the core claim. Environment packaged."
-
-action: done
+action: submit
+gpus: 1
+test: false
 milestone: core_claim
-notes: "Validation passes after fixing scores.json schema. Core Waterbirds claim reproduced on a 256-sample subset with CounterfactualCLIP improving worst-group and average accuracy over CLIP."
+notes: "Run full Waterbirds test-split evaluation for the actual CounterfactualCLIP internal-context method on ViT-B/32, replacing the prior 256-sample smoke scores with stronger core-claim evidence."

@@ -18,7 +18,7 @@
 
 ## Remaining
 
-- Run a larger or full Waterbirds test-split evaluation to assess the core claim against the paper's average and worst-group accuracy trend.
+- Run a larger or full Waterbirds test-split evaluation to assess the core claim against the paper's average and worst-group accuracy trend. The next submitted job writes to `outputs/waterbirds_vit_b32_internal_full` and forces feature extraction so it does not reuse the 256-sample smoke cache.
 - Expand to COCO-GB or UrbanCars if budget remains after Waterbirds.
 
 ## Issues
@@ -26,7 +26,7 @@
 - The cloned official repository includes optional loaders for datasets not packaged in this workspace. Lightweight compatibility shims were added under `data/` so imports are valid while the runnable target remains Waterbirds.
 - The paper reports many ViT-B/16 results; the first runnable path uses ViT-B/32 because the official README provides Waterbirds hyperparameters for that backbone and the LAION checkpoint is small enough for a quick smoke job.
 - Fixed missing `regex` package after the first smoke job failed at import time.
-- `scores.json` uses the Waterbirds method names from `reference.json` to satisfy the benchmark schema, while this progress note records that the current reproduced artifact was run with the ViT-B/32 configuration.
+- `scores.json` and `reference.json` use ViT-B/32 Waterbirds method names, matching the currently downloaded LAION ViT-B/32 checkpoint and runnable method script.
 
 ## Deviations from Paper
 

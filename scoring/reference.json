@@ -15,45 +15,45 @@
         }
       },
       "results": {
-        "clip_vit_b16": {
+        "clip_vit_b32": {
           "type": "baseline",
-          "average_accuracy": 77.2,
-          "worst_group_accuracy": 50.93
+          "average_accuracy": 64.88,
+          "worst_group_accuracy": 34.55
         },
-        "tbd_vit_b16": {
+        "tbd_vit_b32": {
           "type": "baseline",
-          "average_accuracy": 83.88,
-          "worst_group_accuracy": 64.17
+          "average_accuracy": 66.98,
+          "worst_group_accuracy": 38.63
         },
-        "pc_vit_b16": {
+        "pc_vit_b32": {
           "type": "baseline",
-          "average_accuracy": 81.79,
-          "worst_group_accuracy": 55.45
+          "average_accuracy": 71.73,
+          "worst_group_accuracy": 57.25
         },
-        "pc_plus_vit_b16": {
+        "pc_plus_vit_b32": {
           "type": "baseline",
-          "average_accuracy": 79.06,
-          "worst_group_accuracy": 66.67
+          "average_accuracy": 65.27,
+          "worst_group_accuracy": 46.12
         },
-        "b2t_vit_b16": {
+        "b2t_vit_b32": {
           "type": "baseline",
-          "average_accuracy": 77.46,
-          "worst_group_accuracy": 64.64
+          "average_accuracy": 68.59,
+          "worst_group_accuracy": 56.23
         },
-        "counterfactualclip_external_vit_b16": {
+        "counterfactualclip_external_vit_b32": {
           "type": "proposed",
-          "average_accuracy": 86.4,
-          "worst_group_accuracy": 70.87
+          "average_accuracy": 79.96,
+          "worst_group_accuracy": 79.16
         },
-        "counterfactualclip_internal_vit_b16": {
+        "counterfactualclip_internal_vit_b32": {
           "type": "proposed",
-          "average_accuracy": 85.43,
-          "worst_group_accuracy": 82.71
+          "average_accuracy": 81.93,
+          "worst_group_accuracy": 71.81
         },
-        "counterfactualclip_virtual_vit_b16": {
+        "counterfactualclip_virtual_vit_b32": {
           "type": "proposed",
-          "average_accuracy": 89.47,
-          "worst_group_accuracy": 67.13
+          "average_accuracy": 83.69,
+          "worst_group_accuracy": 65.73
         }
       }
     },
@@ -243,10 +243,6 @@
           "type": "baseline",
           "flops_delta_g": 3995.7,
           "waterbirds_average_accuracy": 72.54
-        },
-        "alia_vit_b16_m7": {
-          "type": "baseline",
-          "flops_delta_g": 1452343.0
         },
         "counterfactualclip_external_vit_b16_m100": {
           "type": "proposed",

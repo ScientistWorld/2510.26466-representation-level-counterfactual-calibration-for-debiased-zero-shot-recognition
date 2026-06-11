@@ -2,11 +2,11 @@
   "experiments": {
     "waterbirds_context_shift": {
       "results": {
-        "clip_vit_b16": {
+        "clip_vit_b32": {
           "average_accuracy": 60.546875,
           "worst_group_accuracy": 18.181818181818183
         },
-        "counterfactualclip_internal_vit_b16": {
+        "counterfactualclip_internal_vit_b32": {
           "average_accuracy": 69.921875,
           "worst_group_accuracy": 57.69230769230769
         }
