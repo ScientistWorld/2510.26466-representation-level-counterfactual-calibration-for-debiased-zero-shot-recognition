@@ -6,7 +6,7 @@
 - `method/run_waterbirds.py` wraps the paper's actual representation-level procedure: PRS feature extraction, background/object embedding construction, internal counterfactual context selection, and TDE fusion.
 - `eval/evaluate_waterbirds.py` scores only prediction artifacts and does not import from `method/`.
 - `scripts/download.sh` fetched and can reproduce the Waterbirds test parquet and LAION ViT-B/32 checkpoint from verified Hugging Face URLs.
-- The Waterbirds smoke reproduction ran end-to-end on a compute node and `python validate.py` passes.
+- The full Waterbirds ViT-B/32 internal-context reproduction ran end-to-end on all 5,794 test images and `python validate.py --compare` passes.
 - Post-handoff audit confirmed the existing `scores.json` regenerates from `outputs/waterbirds_vit_b32_internal/predictions.csv`, not from copied paper values.
 
 ## Results
@@ -16,11 +16,15 @@
   - Frozen CLIP: 60.55% average accuracy, 18.18% worst-group accuracy.
   - CounterfactualCLIP internal context: 69.92% average accuracy, 57.69% worst-group accuracy.
 - This supports the paper's core claim at reduced scale: representation-level counterfactual calibration improves shortcut robustness while preserving, and here improving, average accuracy.
+- Job `6efe959c-974` completed the full 5,794-image Waterbirds test split. The regenerated full-run scores are:
+  - Frozen CLIP: 64.88% average accuracy, 34.55% worst-group accuracy.
+  - CounterfactualCLIP internal context: 81.52% average accuracy, 71.65% worst-group accuracy.
+- These match the paper's ViT-B/32 Waterbirds trend and are numerically close to the reported internal-context result of 81.93% average accuracy and 71.81% worst-group accuracy.
+- Group-wise scores also align with the paper: CLIP reproduces Table 8 almost exactly, and the internal-context method improves the minority groups from 34.55% to 78.89% for landbirds on water and from 59.03% to 71.65% for waterbirds on land.
 
 ## Remaining
 
-- Run a larger or full Waterbirds test-split evaluation to assess the core claim against the paper's average and worst-group accuracy trend. The next submitted job writes to `outputs/waterbirds_vit_b32_internal_full` and forces feature extraction so it does not reuse the 256-sample smoke cache.
-- Expand to COCO-GB or UrbanCars if budget remains after Waterbirds.
+- Expand to COCO-GB, UrbanCars, NICO, or the external/virtual context variants to cover more of the paper beyond the core Waterbirds claim.
 
 ## Issues
 
@@ -49,5 +53,5 @@
      The test: could someone reading your code identify which algorithm from
      the paper you implemented? If not, you replaced the method. -->
 
-- First submitted job is scaled to 256 Waterbirds test samples for a one-hour smoke test. The algorithm is unchanged; only the number of evaluated images is reduced.
-- Initial reproduction uses the paper's internal-context CounterfactualCLIP variant on ViT-B/32 rather than the ViT-B/16 headline table. This follows the official README's Waterbirds ViT-B/32 command and keeps the first job lightweight.
+- The first successful job was scaled to 256 Waterbirds test samples for a one-hour smoke test. The final reported score is from the full 5,794-image Waterbirds test split.
+- The packaged reproduction uses the paper's internal-context CounterfactualCLIP variant on ViT-B/32 rather than the ViT-B/16 headline table. This follows the official README's Waterbirds ViT-B/32 command and uses the corresponding LAION OpenCLIP checkpoint.

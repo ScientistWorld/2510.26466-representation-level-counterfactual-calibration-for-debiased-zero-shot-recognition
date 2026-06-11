@@ -9,6 +9,14 @@ from collections import defaultdict
 from pathlib import Path
 
 
+GROUP_METRIC_NAMES = {
+    "y0_place0": "lb_l_accuracy",
+    "y0_place1": "lb_w_accuracy",
+    "y1_place0": "wb_l_accuracy",
+    "y1_place1": "wb_w_accuracy",
+}
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
@@ -35,10 +43,14 @@ def group_accuracies(rows, pred_col: str) -> dict[str, float]:
 
 def summarize(rows, pred_col: str) -> dict[str, float]:
     groups = group_accuracies(rows, pred_col)
-    return {
+    summary = {
         "average_accuracy": accuracy(rows, pred_col),
         "worst_group_accuracy": min(groups.values()) if groups else 0.0,
     }
+    for group_key, metric_name in GROUP_METRIC_NAMES.items():
+        if group_key in groups:
+            summary[metric_name] = groups[group_key]
+    return summary
 
 
 def main() -> None:

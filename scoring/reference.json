@@ -12,13 +12,33 @@
         "worst_group_accuracy": {
           "higher_is_better": true,
           "coefficient": 1.0
+        },
+        "lb_l_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "lb_w_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "wb_l_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2
+        },
+        "wb_w_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.2
         }
       },
       "results": {
         "clip_vit_b32": {
           "type": "baseline",
           "average_accuracy": 64.88,
-          "worst_group_accuracy": 34.55
+          "worst_group_accuracy": 34.55,
+          "lb_l_accuracy": 88.47,
+          "lb_w_accuracy": 34.55,
+          "wb_l_accuracy": 59.03,
+          "wb_w_accuracy": 94.39
         },
         "tbd_vit_b32": {
           "type": "baseline",
@@ -43,17 +63,29 @@
         "counterfactualclip_external_vit_b32": {
           "type": "proposed",
           "average_accuracy": 79.96,
-          "worst_group_accuracy": 79.16
+          "worst_group_accuracy": 79.16,
+          "lb_l_accuracy": 79.16,
+          "lb_w_accuracy": 80.67,
+          "wb_l_accuracy": 79.91,
+          "wb_w_accuracy": 80.37
         },
         "counterfactualclip_internal_vit_b32": {
           "type": "proposed",
           "average_accuracy": 81.93,
-          "worst_group_accuracy": 71.81
+          "worst_group_accuracy": 71.81,
+          "lb_l_accuracy": 87.32,
+          "lb_w_accuracy": 78.98,
+          "wb_l_accuracy": 71.81,
+          "wb_w_accuracy": 83.49
         },
         "counterfactualclip_virtual_vit_b32": {
           "type": "proposed",
           "average_accuracy": 83.69,
-          "worst_group_accuracy": 65.73
+          "worst_group_accuracy": 65.73,
+          "lb_l_accuracy": 90.64,
+          "lb_w_accuracy": 82.93,
+          "wb_l_accuracy": 65.73,
+          "wb_w_accuracy": 79.91
         }
       }
     },

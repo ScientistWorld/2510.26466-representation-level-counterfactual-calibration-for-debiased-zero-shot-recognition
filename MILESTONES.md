@@ -28,4 +28,9 @@
 - Fixed `scripts/reproduce.sh` to default to the fresh full-run output directory and force feature extraction, matching `scripts/run.sh`.
 - Prepared another full Waterbirds job because no full-run artifacts were present yet.
 
+### [2026-06-11 16:05] - core_claim
+- Job `6efe959c-974` completed the full 5,794-image Waterbirds ViT-B/32 test split with the actual internal-context CounterfactualCLIP pipeline.
+- Reproduced CLIP at 64.88% average / 34.55% worst-group accuracy and CounterfactualCLIP internal at 81.52% average / 71.65% worst-group accuracy, close to the paper's 81.93% / 71.81%.
+- Extended the evaluator and score files with the four Waterbirds group accuracies from the paper's breakdown table and `python validate.py --compare` passes.
+
 ## Stop Justification

@@ -4,11 +4,19 @@
       "results": {
         "clip_vit_b32": {
           "average_accuracy": 64.87745944080083,
-          "worst_group_accuracy": 34.54545454545455
+          "worst_group_accuracy": 34.54545454545455,
+          "lb_l_accuracy": 88.470066518847,
+          "lb_w_accuracy": 34.54545454545455,
+          "wb_l_accuracy": 59.034267912772584,
+          "wb_w_accuracy": 94.39252336448598
         },
         "counterfactualclip_internal_vit_b32": {
           "average_accuracy": 81.51536071798412,
-          "worst_group_accuracy": 71.65109034267913
+          "worst_group_accuracy": 71.65109034267913,
+          "lb_l_accuracy": 86.65188470066519,
+          "lb_w_accuracy": 78.89135254988913,
+          "wb_l_accuracy": 71.65109034267913,
+          "wb_w_accuracy": 82.55451713395638
         }
       }
     }
