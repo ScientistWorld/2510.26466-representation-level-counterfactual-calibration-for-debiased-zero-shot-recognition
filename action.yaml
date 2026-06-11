@@ -31,4 +31,4 @@ action: submit
 gpus: 1
 test: true
 milestone: none
-notes: "Run a 256-sample Waterbirds GPU smoke test of the actual CounterfactualCLIP PRS extraction and internal-context TDE scoring pipeline."
+notes: "Resubmit the 256-sample Waterbirds CounterfactualCLIP smoke test after adding the missing regex tokenizer dependency."
