@@ -4,6 +4,11 @@
 
 ## Progress Log
 
+### [2026-06-11 16:03] - core_claim_plus
+- Completed final verification of folder separation, method-agnostic documentation, scoring coefficients, train/test evaluators, and download URLs.
+- Re-ran `python validate.py --compare`; scoring, import separation, shared-path, and train/test checks passed.
+- Kept the milestone at `core_claim_plus`; the prepared external-context run is not counted until it completes and writes measured scores.
+
 ### [2026-06-11 16:00] - core_claim_plus
 - Added support for the paper's external-context CounterfactualCLIP path on Waterbirds using Places365 scene image embeddings.
 - Verified and downloaded the required Places365 source archives, prepared the 16-scene Waterbirds subset, and added an idempotent download path.

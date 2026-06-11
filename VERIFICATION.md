@@ -2,30 +2,30 @@
 
 ## Initial Assessment
 
-The workspace started at `core_claim_plus` with completed full Waterbirds ViT-B/32 artifacts for CLIP, the internal-context proposed variant, and the virtual-context proposed variant. The claimed milestone was justified: the reproduced Waterbirds scores closely match the paper's reported ViT-B/32 numbers and include both benefit metrics and context-robustness constraints.
+The workspace started at `core_claim_plus` with completed full Waterbirds ViT-B/32 artifacts for CLIP, the internal-context proposed variant, and the virtual-context proposed variant. The claimed milestone remains justified: the reproduced Waterbirds scores closely match the paper's reported ViT-B/32 numbers and demonstrate improvement in both average accuracy and worst-group robustness over the CLIP baseline.
+
+The previous turn also prepared an external-context Waterbirds run using Places365 scene images. That run has not completed, so it is not counted toward the verified milestone or current `scores.json`.
 
 ## Issues Found
 
-- Critical, fixed: the top-level evaluator used by `scripts/evaluate.sh` trusted `label` and `place` columns from method prediction CSVs. The train/test evaluators already hydrated ground truth independently, but the public scores path needed the same protection.
-- Critical, fixed: `scripts/download.sh` referenced a Waterbirds Hugging Face URL that returned 401 during verification. The local data was present, but the script would not reliably repopulate a fresh clone.
-- Minor, fixed: a couple of files visible to from-scratch agents contained unnecessary method-specific wording.
-- Minor, fixed: `scripts/reproduce.sh` only ran the internal-context artifact even though the packaged milestone and scores include both internal and virtual runs.
+- Minor, fixed: `action.yaml` was still set to submit the prepared external-context job. For final verification, the correct terminal action is `done` at the already justified `core_claim_plus` milestone.
+- Cosmetic, fixed: generated `__pycache__` directories were present under the workspace root and source folders.
+
+No critical issues were found in the reproduced score surface, evaluator separation, download portability, or train/test split.
 
 ## Fixes Applied
 
-- Updated `eval/evaluate_waterbirds.py` to load Waterbirds ground truth from `data/downloads/waterbirds_hf`, validate any supplied `label` and `place` fields, and score only `pred_*` columns from method outputs.
-- Updated `scripts/evaluate.sh` so a no-argument run discovers `outputs/**/predictions.csv`; duplicate method names are resolved in the evaluator by keeping the largest artifact.
-- Replaced the Waterbirds fetch in `scripts/download.sh` with a verified public mirror at `salman53/waterbirds`.
-- Updated `scripts/reproduce.sh` to run both internal and virtual context variants and write a combined `scores.json`.
-- Removed avoidable method-specific wording from method-agnostic documentation and data wrapper text.
+- Replaced the stale submit action with a final `done` action while keeping the milestone unchanged.
+- Removed generated Python cache directories.
+- Refreshed this verification report to reflect the current state of the workspace.
 
 ## Final Judgment
 
-The workspace is ready to serve as a research gym. The problem/evaluation/data split is clean, `eval/` and `data/` do not import from `method/`, download URLs were verified, and the scoring rubric rewards the scientific target: improving zero-shot robustness under object-context shift while preserving average accuracy and reducing shortcut reliance. `python validate.py --compare` passes.
+The workspace is ready to serve as a research gym. The method-agnostic files describe the problem and evaluation without leaking implementation details, `eval/` and `data/` do not import from `method/`, `scripts/evaluate.sh` scores method-emitted prediction artifacts, and `python validate.py --compare` passes. The scoring rubric emphasizes worst-group robustness while preserving average accuracy and penalizing context-reliance gaps, which matches the paper's central claim.
 
-Local login Python does not have the parquet dependencies installed, so `bash scripts/evaluate.sh` was not rerun outside the container after strengthening the evaluator. `environment/setup.sh` installs `datasets`, `pyarrow`, and `pandas`, which are the required container-side dependencies.
+All URLs in `scripts/download.sh` were checked with `curl -I -L --max-time 15` and resolved to accessible files. Train/test evaluators are present, enumerate all discovered methods, write separate score files, and preserve matching method keys.
 
 - Milestone: core_claim_plus
 - Ready for gym use: yes
 - Confidence: high
-- Key limitation: reproduction is focused on full Waterbirds ViT-B/32, while COCO-GB, UrbanCars, NICO, and efficiency tables remain reference-only context.
+- Key limitation: verified reproduction is focused on full Waterbirds ViT-B/32 internal and virtual context variants; COCO-GB, UrbanCars, NICO, efficiency tables, and the newly prepared Places365 external-context run are not yet verified score entries.
