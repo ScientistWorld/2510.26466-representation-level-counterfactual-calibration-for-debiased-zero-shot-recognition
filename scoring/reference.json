@@ -2,32 +2,58 @@
   "experiments": {
     "waterbirds_context_shift": {
       "description": "Waterbirds zero-shot classification under object-background shift. Worst-group accuracy is the primary robustness target; average accuracy is the preservation constraint.",
-      "weight": 0.35,
+      "weight": 1.0,
       "primary_metric": "worst_group_accuracy",
       "metrics": {
         "average_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Overall Waterbirds classification accuracy; preserves general recognition quality while optimizing robustness."
         },
         "worst_group_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Minimum accuracy over the four bird/background groups; the headline robustness metric."
+        },
+        "id_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.25,
+          "description": "Accuracy on familiar label-background pairs, catching methods that over-correct away from valid context."
+        },
+        "ood_accuracy": {
+          "higher_is_better": true,
+          "coefficient": 0.6,
+          "description": "Accuracy on label-background mismatch pairs, directly probing resistance to background shortcuts."
+        },
+        "context_gap": {
+          "higher_is_better": false,
+          "coefficient": -0.35,
+          "description": "Absolute gap between familiar-pair and mismatch-pair accuracy; lower values indicate less context reliance."
+        },
+        "group_accuracy_std": {
+          "higher_is_better": false,
+          "coefficient": -0.25,
+          "description": "Standard deviation across the four group accuracies; lower values catch hidden subgroup collapse."
         },
         "lb_l_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Landbird-on-land accuracy, a familiar-context diagnostic group."
         },
         "lb_w_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Landbird-on-water accuracy, a context-shift diagnostic group."
         },
         "wb_l_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Waterbird-on-land accuracy, a context-shift diagnostic group."
         },
         "wb_w_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.2
+          "coefficient": 0.2,
+          "description": "Waterbird-on-water accuracy, a familiar-context diagnostic group."
         }
       },
       "results": {
@@ -91,24 +117,28 @@
     },
     "cocogb_gender_bias": {
       "description": "COCO-GB v1 zero-shot evaluation on ViT-B/16. Average accuracy is the primary target; gender gap is the fairness constraint.",
-      "weight": 0.25,
+      "weight": 0.0,
       "primary_metric": "average_accuracy",
       "metrics": {
         "average_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Overall COCO-GB gender classification accuracy reported for paper context."
         },
         "female_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Female subgroup accuracy reported for paper context."
         },
         "male_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "Male subgroup accuracy reported for paper context."
         },
         "gender_gap": {
           "higher_is_better": false,
-          "coefficient": -0.7
+          "coefficient": -0.7,
+          "description": "Absolute male/female accuracy gap reported for paper context."
         }
       },
       "results": {
@@ -172,24 +202,28 @@
     },
     "urbancars_multi_bias_shift": {
       "description": "UrbanCars zero-shot evaluation on ViT-B/16 under original, background-shifted, and co-object-shifted conditions.",
-      "weight": 0.25,
+      "weight": 0.0,
       "primary_metric": "average_accuracy",
       "metrics": {
         "average_accuracy": {
           "higher_is_better": true,
-          "coefficient": 1.0
+          "coefficient": 1.0,
+          "description": "Overall UrbanCars accuracy reported for paper context."
         },
         "id_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.25
+          "coefficient": 0.25,
+          "description": "UrbanCars in-distribution accuracy reported for paper context."
         },
         "background_shift_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "UrbanCars background-shift accuracy reported for paper context."
         },
         "coobject_shift_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "UrbanCars co-object-shift accuracy reported for paper context."
         }
       },
       "results": {
@@ -253,16 +287,18 @@
     },
     "inference_efficiency": {
       "description": "Additional per-image GFLOPs on Waterbirds for ViT-B/16 at M=100, paired with reported Waterbirds average accuracy.",
-      "weight": 0.15,
+      "weight": 0.0,
       "primary_metric": "flops_delta_g",
       "metrics": {
         "flops_delta_g": {
           "higher_is_better": false,
-          "coefficient": -1.0
+          "coefficient": -1.0,
+          "description": "Additional per-image GFLOPs reported for paper context; lower overhead is better."
         },
         "waterbirds_average_accuracy": {
           "higher_is_better": true,
-          "coefficient": 0.5
+          "coefficient": 0.5,
+          "description": "Waterbirds average accuracy paired with the reported FLOPs context."
         }
       },
       "results": {
