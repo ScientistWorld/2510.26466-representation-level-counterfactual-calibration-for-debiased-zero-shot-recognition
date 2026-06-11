@@ -1,3 +1,8 @@
-action: done
-milestone: core_claim
-notes: "Full Waterbirds ViT-B/32 test split reproduced: CLIP 64.88/34.55, CounterfactualCLIP internal 81.52/71.65 vs paper 81.93/71.81. Validation passes and the environment is packaged."
+# IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
+# Do NOT sleep, poll, or wait for jobs. The system reads this file
+# only after your turn ends. Sleeping blocks the entire pipeline.
+action: pending
+gpus: 1
+test: false
+milestone: method_runs
+notes: ""
