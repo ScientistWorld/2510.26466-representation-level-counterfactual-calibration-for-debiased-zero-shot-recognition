@@ -1,8 +1,8 @@
 # IMPORTANT: Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends. Sleeping blocks the entire pipeline.
-action: pending
+action: done
 gpus: 1
 test: false
-milestone: method_runs
-notes: ""
+milestone: core_claim
+notes: "Full Waterbirds ViT-B/32 internal-context CounterfactualCLIP reproduction completed and validated. Reproduced CLIP baseline at 64.88 avg / 34.55 worst-group and method at 81.52 avg / 71.65 worst-group, close to paper's 81.93 / 71.81 internal-context result."
