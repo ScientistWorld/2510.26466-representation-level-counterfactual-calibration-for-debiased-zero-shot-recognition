@@ -12,6 +12,7 @@
 - Continuation audit confirmed the method code is not a surrogate: it uses the paper's frozen CLIP PRS extraction, token-level object/background estimates, context selection, counterfactual representation mixing, and TDE fusion.
 - Continuation audit confirmed `eval/` remains independent from `method/`, `scripts/evaluate.sh` works standalone, and the Waterbirds result is numerically aligned with the paper's ViT-B/32 table.
 - `method/run_waterbirds.py` now supports both the paper's internal-context (`inner_cz`) and virtual-context (`virtual_cz`) variants while reusing extracted PRS features.
+- The full Waterbirds ViT-B/32 virtual-context reproduction ran end-to-end and `python validate.py --compare` passes with CLIP, internal-context, and virtual-context results in one score file.
 
 ## Results
 
@@ -25,13 +26,17 @@
   - CounterfactualCLIP internal context: 81.52% average accuracy, 71.65% worst-group accuracy.
 - These match the paper's ViT-B/32 Waterbirds trend and are numerically close to the reported internal-context result of 81.93% average accuracy and 71.81% worst-group accuracy.
 - Group-wise scores also align with the paper: CLIP reproduces Table 8 almost exactly, and the internal-context method improves the minority groups from 34.55% to 78.89% for landbirds on water and from 59.03% to 71.65% for waterbirds on land.
-- A follow-up job is prepared to run the paper's virtual-context variant on the same full Waterbirds ViT-B/32 features and aggregate both internal and virtual results into `scores.json`.
+- Job `498d73a8-2e8` completed the full Waterbirds ViT-B/32 virtual-context variant using cached PRS features. The regenerated aggregate scores are:
+  - CounterfactualCLIP virtual context: 83.55% average accuracy, 64.95% worst-group accuracy.
+- These are close to the paper's reported ViT-B/32 virtual-context result of 83.69% average accuracy and 65.73% worst-group accuracy.
+- Group-wise virtual-context scores also align with the paper: 90.55% landbird/land, 82.97% landbird/water, 64.95% waterbird/land, and 79.60% waterbird/water.
 - Continuation audit re-ran `python validate.py --compare` locally and restored `core_claim` after the handoff reset.
+- The final validation run passes with CLIP, internal-context, and virtual-context Waterbirds results in `scoring/scores.json`, reaching `core_claim_plus`.
 
 ## Remaining
 
-- Await the virtual-context Waterbirds job. If it completes successfully and still supports the claim, update to `core_claim_plus`.
-- Expand to COCO-GB, UrbanCars, NICO, or the external-context variant to cover more of the paper beyond Waterbirds.
+- Higher milestones would require a new dataset or broader secondary claim, such as COCO-GB, UrbanCars, NICO, Places365 external-context calibration, ViT-B/16, or efficiency analysis.
+- The current package is a usable research gym for the Waterbirds context-shift claim and includes both the internal and virtual CounterfactualCLIP variants plus the CLIP baseline.
 
 ## Issues
 
