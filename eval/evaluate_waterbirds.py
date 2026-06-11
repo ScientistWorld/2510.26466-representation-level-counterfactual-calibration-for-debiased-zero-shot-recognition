@@ -38,7 +38,6 @@ def summarize(rows, pred_col: str) -> dict[str, float]:
     return {
         "average_accuracy": accuracy(rows, pred_col),
         "worst_group_accuracy": min(groups.values()) if groups else 0.0,
-        "num_samples": float(len(rows)),
     }
 
 
@@ -54,8 +53,8 @@ def main() -> None:
         "experiments": {
             "waterbirds_context_shift": {
                 "results": {
-                    "clip_vit_b32_reproduction": summarize(rows, "pred_clip"),
-                    "counterfactualclip_internal_vit_b32_reproduction": summarize(
+                    "clip_vit_b16": summarize(rows, "pred_clip"),
+                    "counterfactualclip_internal_vit_b16": summarize(
                         rows,
                         "pred_counterfactualclip_internal",
                     ),
