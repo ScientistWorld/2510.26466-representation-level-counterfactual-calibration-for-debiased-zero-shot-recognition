@@ -2,7 +2,7 @@
   "experiments": {
     "waterbirds_context_shift": {
       "description": "Waterbirds zero-shot classification under object-background shift. Worst-group accuracy is the primary robustness target; average accuracy is the preservation constraint.",
-      "weight": 1.0,
+      "weight": 0.997,
       "primary_metric": "worst_group_accuracy",
       "metrics": {
         "average_accuracy": {
@@ -117,7 +117,7 @@
     },
     "cocogb_gender_bias": {
       "description": "COCO-GB v1 zero-shot evaluation on ViT-B/16. Average accuracy is the primary target; gender gap is the fairness constraint.",
-      "weight": 0.0,
+      "weight": 0.001,
       "primary_metric": "average_accuracy",
       "metrics": {
         "average_accuracy": {
@@ -202,7 +202,7 @@
     },
     "urbancars_multi_bias_shift": {
       "description": "UrbanCars zero-shot evaluation on ViT-B/16 under original, background-shifted, and co-object-shifted conditions.",
-      "weight": 0.0,
+      "weight": 0.001,
       "primary_metric": "average_accuracy",
       "metrics": {
         "average_accuracy": {
@@ -287,7 +287,7 @@
     },
     "inference_efficiency": {
       "description": "Additional per-image GFLOPs on Waterbirds for ViT-B/16 at M=100, paired with reported Waterbirds average accuracy.",
-      "weight": 0.0,
+      "weight": 0.001,
       "primary_metric": "flops_delta_g",
       "metrics": {
         "flops_delta_g": {

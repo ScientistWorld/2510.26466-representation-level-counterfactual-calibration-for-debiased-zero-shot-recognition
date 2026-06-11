@@ -17,7 +17,7 @@
   - `ood_accuracy`
   - `context_gap`
   - `group_accuracy_std`
-- Updated `scoring/reference.json` so Waterbirds has weight `1.0` and the paper-context experiments that the split evaluators do not emit have weight `0.0`.
+- Updated `scoring/reference.json` so Waterbirds carries nearly all scoring weight (`0.997`) and the paper-context experiments that the split evaluators do not emit keep validator-compliant minimal weights (`0.001` each).
 - Added required `description` fields for all metric entries in `scoring/reference.json`.
 
 ## Runtime Concerns For Runner
