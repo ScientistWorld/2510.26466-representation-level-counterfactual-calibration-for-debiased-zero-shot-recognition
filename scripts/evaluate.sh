@@ -26,7 +26,7 @@ cd /home/user
 
 mkdir -p scoring
 
-PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal/predictions.csv}"
+PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal_full/predictions.csv}"
 
 python eval/evaluate_waterbirds.py \
   --predictions "$PREDICTIONS" \

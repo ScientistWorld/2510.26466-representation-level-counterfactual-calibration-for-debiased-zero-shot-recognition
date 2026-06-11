@@ -5,9 +5,10 @@
 - The workspace now contains the official CounterfactualCLIP implementation under `method/official_rcc`.
 - `method/run_waterbirds.py` wraps the paper's actual representation-level procedure: PRS feature extraction, background/object embedding construction, internal counterfactual context selection, and TDE fusion.
 - `eval/evaluate_waterbirds.py` scores only prediction artifacts and does not import from `method/`.
+- `scripts/evaluate.sh`, `scripts/method.sh`, and `scripts/baseline.sh` now default to the full Waterbirds run artifact rather than the earlier 256-sample smoke artifact.
 - `scripts/download.sh` fetched and can reproduce the Waterbirds test parquet and LAION ViT-B/32 checkpoint from verified Hugging Face URLs.
 - The full Waterbirds ViT-B/32 internal-context reproduction ran end-to-end on all 5,794 test images and `python validate.py --compare` passes.
-- Post-handoff audit confirmed the existing `scores.json` regenerates from `outputs/waterbirds_vit_b32_internal/predictions.csv`, not from copied paper values.
+- Post-handoff audit confirmed the existing `scores.json` regenerates from `outputs/waterbirds_vit_b32_internal_full/predictions.csv`, not from copied paper values.
 
 ## Results
 
@@ -33,6 +34,7 @@
 - Fixed missing `regex` package after the first smoke job failed at import time.
 - `scores.json` and `reference.json` use ViT-B/32 Waterbirds method names, matching the currently downloaded LAION ViT-B/32 checkpoint and runnable method script.
 - `scripts/reproduce.sh` previously defaulted to the smoke-output path and could reuse cached 256-sample features. It now defaults to the full-output directory and forces extraction.
+- Continuation audit found the standalone script defaults still pointed at the smoke output in `scripts/evaluate.sh`, `scripts/method.sh`, and `scripts/baseline.sh`. These now default to `outputs/waterbirds_vit_b32_internal_full`, and standalone `bash scripts/evaluate.sh` regenerates the full-run scores.
 
 ## Deviations from Paper
 

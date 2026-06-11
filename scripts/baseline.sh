@@ -17,5 +17,5 @@ set -e
 
 cd /home/user
 
-PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal/predictions.csv}"
+PREDICTIONS="${1:-outputs/waterbirds_vit_b32_internal_full/predictions.csv}"
 bash scripts/evaluate.sh "$PREDICTIONS"

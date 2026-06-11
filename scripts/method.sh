@@ -14,7 +14,7 @@ MAX_SAMPLES="${MAX_SAMPLES:-}"
 BATCH_SIZE="${BATCH_SIZE:-32}"
 SCORE_BATCH_SIZE="${SCORE_BATCH_SIZE:-128}"
 SELECT_SCENE_NUM="${SELECT_SCENE_NUM:-40}"
-OUTPUT_DIR="${OUTPUT_DIR:-outputs/waterbirds_vit_b32_internal}"
+OUTPUT_DIR="${OUTPUT_DIR:-outputs/waterbirds_vit_b32_internal_full}"
 FORCE_EXTRACT="${FORCE_EXTRACT:-}"
 
 args=(
