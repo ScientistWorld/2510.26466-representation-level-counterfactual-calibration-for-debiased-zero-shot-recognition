@@ -62,6 +62,18 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--alpha", type=float, default=0.4)
     parser.add_argument("--lam-hat", type=float, default=1.1)
     parser.add_argument("--lam", type=float, default=0.8)
+    parser.add_argument(
+        "--bg-threshold",
+        type=float,
+        default=0.2,
+        help="Token background posterior threshold used in RCC feature decomposition.",
+    )
+    parser.add_argument(
+        "--fg-threshold",
+        type=float,
+        default=0.6,
+        help="Class-conditional foreground token threshold used in RCC feature decomposition.",
+    )
     parser.add_argument("--max-k", type=int, default=5)
     parser.add_argument("--select-scene-num", type=int, default=40)
     parser.add_argument("--force-extract", action="store_true")
@@ -196,6 +208,8 @@ def score_features(args: argparse.Namespace, feature_path: Path, model, device: 
         scene_type=args.scene_type,
         select_scene_num=args.select_scene_num,
         virtual_scene_embeddings=virtual_scene_embeddings,
+        bg_threshold=args.bg_threshold,
+        fg_threshold=args.fg_threshold,
     )
     method_name = args.scene_type.replace("_cz", "")
     pred_column = f"pred_counterfactualclip_{method_name}"

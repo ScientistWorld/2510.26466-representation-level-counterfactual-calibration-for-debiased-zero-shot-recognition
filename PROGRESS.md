@@ -9,6 +9,8 @@
 - `scripts/download.sh` fetched and can reproduce the Waterbirds test parquet and LAION ViT-B/32 checkpoint from verified Hugging Face URLs.
 - The full Waterbirds ViT-B/32 internal-context reproduction ran end-to-end on all 5,794 test images and `python validate.py --compare` passes.
 - Post-handoff audit confirmed the existing `scores.json` regenerates from `outputs/waterbirds_vit_b32_internal_full/predictions.csv`, not from copied paper values.
+- Continuation audit confirmed the method code is not a surrogate: it uses the paper's frozen CLIP PRS extraction, token-level object/background estimates, context selection, counterfactual representation mixing, and TDE fusion.
+- Continuation audit confirmed `eval/` remains independent from `method/`, `scripts/evaluate.sh` works standalone, and the Waterbirds result is numerically aligned with the paper's ViT-B/32 table.
 - `method/run_waterbirds.py` now supports both the paper's internal-context (`inner_cz`) and virtual-context (`virtual_cz`) variants while reusing extracted PRS features.
 
 ## Results
@@ -24,6 +26,7 @@
 - These match the paper's ViT-B/32 Waterbirds trend and are numerically close to the reported internal-context result of 81.93% average accuracy and 71.81% worst-group accuracy.
 - Group-wise scores also align with the paper: CLIP reproduces Table 8 almost exactly, and the internal-context method improves the minority groups from 34.55% to 78.89% for landbirds on water and from 59.03% to 71.65% for waterbirds on land.
 - A follow-up job is prepared to run the paper's virtual-context variant on the same full Waterbirds ViT-B/32 features and aggregate both internal and virtual results into `scores.json`.
+- Continuation audit re-ran `python validate.py --compare` locally and restored `core_claim` after the handoff reset.
 
 ## Remaining
 
@@ -38,6 +41,9 @@
 - `scores.json` and `reference.json` use ViT-B/32 Waterbirds method names, matching the currently downloaded LAION ViT-B/32 checkpoint and runnable method script.
 - `scripts/reproduce.sh` previously defaulted to the smoke-output path and could reuse cached 256-sample features. It now defaults to the full-output directory and forces extraction.
 - Continuation audit found the standalone script defaults still pointed at the smoke output in `scripts/evaluate.sh`, `scripts/method.sh`, and `scripts/baseline.sh`. These now default to `outputs/waterbirds_vit_b32_internal_full`, and standalone `bash scripts/evaluate.sh` regenerates the full-run scores.
+- Continuation audit noted foreground/background token thresholds were hidden inside the official factory code. They are now exposed as `--fg-threshold` and `--bg-threshold` with the same defaults used for the validated Waterbirds run.
+- Continuation audit noted generic prediction columns were forced into CounterfactualCLIP method names. Unknown `pred_<method>` columns now evaluate under `<method>`, while known paper columns still map to the reference names.
+- Continuation audit noted the virtual follow-up job assumed cached internal artifacts. `scripts/run.sh` now regenerates the internal-context artifact first if the feature or prediction file is missing.
 
 ## Deviations from Paper
 

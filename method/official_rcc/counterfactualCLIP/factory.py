@@ -77,6 +77,8 @@ def process_batch(f_data, text_embeddings, f_places, index_list, args, MAX_K):
     """
     lam_hat = args.lam_hat
     alpha = args.alpha
+    bg_threshold = getattr(args, "bg_threshold", 0.2)
+    fg_threshold = getattr(args, "fg_threshold", 0.6)
     attentions_batch = torch.from_numpy(f_data["attentions"][index_list]).to(text_embeddings.device)
     mlps_batch = torch.from_numpy(f_data["mlps"][index_list]).to(text_embeddings.device)
     
@@ -96,7 +98,7 @@ def process_batch(f_data, text_embeddings, f_places, index_list, args, MAX_K):
     
     # Compute weights for background embedding
     w_bg = probs_bg.clone()
-    w_bg[w_bg <= 0.2] = 0        # Only tokens with sufficiently high P(z|c_t) are considered
+    w_bg[w_bg <= bg_threshold] = 0        # Only tokens with sufficiently high P(z|c_t) are considered
     w_bg = w_bg.unsqueeze(-1)   # [batch_size, num_tokens, 1]  
     
     c_z = (tokens_effect * w_bg).sum(dim=1) / (w_bg.sum(dim=1) + 1e-6)               # [batch_size, dim]
@@ -126,7 +128,7 @@ def process_batch(f_data, text_embeddings, f_places, index_list, args, MAX_K):
         # Build class-specific pure-foreground embedding c_xj
         p_cls = probs_tok.gather(dim=2, index=cls_idx_exp)
         w_cls = p_cls.clone()
-        w_cls[w_cls <= 0.6] = 0 
+        w_cls[w_cls <= fg_threshold] = 0 
         
         # # Visualization (optional)
         # draw_id = 0

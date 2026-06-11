@@ -58,8 +58,10 @@ def summarize(rows, pred_col: str) -> dict[str, float]:
 def method_name_for_column(pred_col: str) -> str:
     if pred_col == "pred_clip":
         return "clip_vit_b32"
-    suffix = pred_col.removeprefix("pred_counterfactualclip_")
-    return f"counterfactualclip_{suffix}_vit_b32"
+    if pred_col.startswith("pred_counterfactualclip_"):
+        suffix = pred_col.removeprefix("pred_counterfactualclip_")
+        return f"counterfactualclip_{suffix}_vit_b32"
+    return pred_col.removeprefix("pred_")
 
 
 def main() -> None:

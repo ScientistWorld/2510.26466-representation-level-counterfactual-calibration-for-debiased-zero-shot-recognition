@@ -21,6 +21,8 @@ SCENE_TYPE="${SCENE_TYPE:-inner_cz}"
 ALPHA="${ALPHA:-0.4}"
 LAM_HAT="${LAM_HAT:-1.1}"
 LAM="${LAM:-0.8}"
+BG_THRESHOLD="${BG_THRESHOLD:-0.2}"
+FG_THRESHOLD="${FG_THRESHOLD:-0.6}"
 
 args=(
   --batch-size "$BATCH_SIZE"
@@ -31,6 +33,8 @@ args=(
   --alpha "$ALPHA"
   --lam-hat "$LAM_HAT"
   --lam "$LAM"
+  --bg-threshold "$BG_THRESHOLD"
+  --fg-threshold "$FG_THRESHOLD"
 )
 
 if [ -n "$MAX_SAMPLES" ]; then
