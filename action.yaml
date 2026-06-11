@@ -1,9 +1,7 @@
-# This iteration writes files only — do NOT submit compute jobs.
-# Once you set action to 'done', STOP immediately.
-# Do NOT sleep, poll, or wait. The system reads this file
-# only after your turn ends.
-action: done
+# This iteration submits split evaluation jobs when action is 'submit'.
+# Once action is set, STOP immediately after committing.
+action: submit
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Improvements: independent ground-truth loading, hash-based complementary train/test split, OOD/context-balance metrics, active reference weights aligned to emitted split scores. Notes: see DESIGN_NOTES.md."
+notes: "Run evaluate_train.sh and evaluate_test.sh against discovered final Waterbirds prediction artifacts; populate scores_train/test.json for result audit."
