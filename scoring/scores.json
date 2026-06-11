@@ -17,6 +17,14 @@
           "lb_w_accuracy": 78.89135254988913,
           "wb_l_accuracy": 71.65109034267913,
           "wb_w_accuracy": 82.55451713395638
+        },
+        "counterfactualclip_virtual_vit_b32": {
+          "average_accuracy": 83.55195029340697,
+          "worst_group_accuracy": 64.95327102803738,
+          "lb_l_accuracy": 90.55432372505543,
+          "lb_w_accuracy": 82.97117516629712,
+          "wb_l_accuracy": 64.95327102803738,
+          "wb_w_accuracy": 79.59501557632399
         }
       }
     }
