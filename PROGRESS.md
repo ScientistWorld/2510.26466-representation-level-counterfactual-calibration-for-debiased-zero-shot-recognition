@@ -7,6 +7,7 @@
 - `eval/evaluate_waterbirds.py` scores only prediction artifacts and does not import from `method/`.
 - `scripts/download.sh` fetched and can reproduce the Waterbirds test parquet and LAION ViT-B/32 checkpoint from verified Hugging Face URLs.
 - The Waterbirds smoke reproduction ran end-to-end on a compute node and `python validate.py` passes.
+- Post-handoff audit confirmed the existing `scores.json` regenerates from `outputs/waterbirds_vit_b32_internal/predictions.csv`, not from copied paper values.
 
 ## Results
 
@@ -27,6 +28,7 @@
 - The paper reports many ViT-B/16 results; the first runnable path uses ViT-B/32 because the official README provides Waterbirds hyperparameters for that backbone and the LAION checkpoint is small enough for a quick smoke job.
 - Fixed missing `regex` package after the first smoke job failed at import time.
 - `scores.json` and `reference.json` use ViT-B/32 Waterbirds method names, matching the currently downloaded LAION ViT-B/32 checkpoint and runnable method script.
+- `scripts/reproduce.sh` previously defaulted to the smoke-output path and could reuse cached 256-sample features. It now defaults to the full-output directory and forces extraction.
 
 ## Deviations from Paper
 
