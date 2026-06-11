@@ -3,4 +3,4 @@ action: done
 gpus: 0
 test: false
 milestone: core_claim_plus
-notes: "Hash-stratified Waterbirds train/test split; 30 train metrics and 30 test metrics over 3 methods; worst-group train/test gaps are +2.28 pp for CLIP, -1.09 pp internal, -0.78 pp virtual; no nulls, saturation, or byte-identical split collapse."
+notes: "Packager audit passed: download.sh has executable public fetches for Waterbirds parquet and OpenCLIP weights, paths line up, URLs resolve, and validate.py passes."
