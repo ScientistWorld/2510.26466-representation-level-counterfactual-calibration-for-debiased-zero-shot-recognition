@@ -34,3 +34,4 @@
 - Extended the evaluator and score files with the four Waterbirds group accuracies from the paper's breakdown table and `python validate.py --compare` passes.
 
 ## Stop Justification
+- Completed at milestone `core_claim`.

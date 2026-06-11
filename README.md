@@ -1,0 +1,151 @@
+# Overview
+
+- **Paper ID:** 2510.26466
+- **Title:** Representation-Level Counterfactual Calibration for Debiased Zero-Shot Recognition
+- **Domain:** Computer Vision / Vision-Language Models / Robust Zero-Shot Recognition
+- **TL;DR:** The paper targets object-context shortcut bias in CLIP-style zero-shot recognition and reports large gains in worst-group and average accuracy without retraining the vision-language backbone.
+
+## Short Summary
+
+This paper studies how pretrained vision-language models overuse background, scene, gender, and co-object correlations when making zero-shot predictions. The authors frame these failures as object-context shortcut effects and evaluate on context-sensitive benchmarks where overall accuracy alone can hide brittle subgroup behavior. Their method operates at inference time on frozen CLIP representations and is reported to improve both robustness metrics and average accuracy on Waterbirds, COCO-GB, UrbanCars, and NICO. The main empirical claim is that zero-shot predictions can be made more object-centered without sacrificing ordinary recognition performance or requiring expensive pixel-level generation.
+
+## Key Results
+
+- On Waterbirds, the best reported ViT-B/16 variant reaches 89.47% average accuracy, while the best reported ViT-B/16 worst-group result reaches 82.71%, compared with CLIP at 77.20% average and 50.93% worst-group.
+- On COCO-GB v1 with ViT-B/16, the best reported variant reaches 91.40% average accuracy and reduces the gender accuracy gap to 0.80%, compared with CLIP at 88.70% average and 6.20% gap.
+- On UrbanCars with ViT-B/16, the best reported variant reaches 71.87% average accuracy, 48.00% background-shift accuracy, and 78.00% co-object-shift accuracy, compared with CLIP at 63.07%, 37.20%, and 70.00%.
+
+---
+
+# Problem Definition
+
+This benchmark concerns zero-shot image recognition when the target label is spuriously correlated with contextual cues such as background, scene type, co-occurring objects, or gender-associated objects. A system should predict the intended visual category reliably even when the context differs from the correlations seen during pretraining or dataset construction.
+
+## Research Question
+
+Can a frozen vision-language recognition system make accurate zero-shot predictions under object-context distribution shift while avoiding shortcut reliance on non-causal context? The key gap is that high average accuracy on standard images does not guarantee reliability on minority groups, rare object-context pairings, or fairness-sensitive subgroups.
+
+## Why It Matters
+
+Context shortcuts can make deployed recognition systems fail exactly when scenes deviate from common training co-occurrences. Robust behavior here would make zero-shot recognition more reliable for rare environments, compositional shifts, and subgroup-balanced applications.
+
+## Success Criteria
+
+A successful solution should improve context-shift robustness, measured by worst-group and shifted-subset accuracy, while preserving or improving average zero-shot accuracy. For fairness-sensitive evaluation, it should reduce subgroup gaps without simply lowering performance for the better-performing subgroup. It should also preserve the benchmark's low-resource zero-shot setting: no task-specific supervised training on the target test labels and no switch to a larger or differently pretrained backbone.
+
+---
+
+# Paper's Method
+
+This file intentionally describes the paper's method. Do not copy these details into method-agnostic benchmark instructions.
+
+## Key Contribution
+
+The paper proposes an inference-only calibration framework for CLIP-style ViT image encoders that performs counterfactual reasoning in representation space. Its central idea is to separate object-like and background-like token contributions, suppress background-only hallucinated scores, and average predictions over alternative context representations while keeping the pretrained vision-language backbone frozen.
+
+## Approach
+
+The method decomposes the ViT image embedding into token-level semantic effects using the direct contributions of multi-head self-attention to the class token, with remaining class-token and MLP effects treated as a batch-level bias term. For each candidate class, token weights are computed from CLIP scores to estimate object-focused embeddings, while background embeddings are estimated as the complement of high-confidence foreground tokens.
+
+The final prediction combines two score sources. First, a Total Direct Effect style correction subtracts class activation attributable to the estimated background-only embedding from the original image score. Second, the method constructs counterfactual image embeddings by linearly combining the estimated object embedding with alternative context embeddings. These contexts come from one of three pools: external Places365 scene images, background estimates from other images in the inference batch, or text-encoded scene descriptions. A sampler favors contexts dissimilar to both the current object estimate and current background estimate. Scores over sampled contexts are averaged and fused with the corrected original-image score.
+
+## Main Claims
+
+The primary claim is that representation-level counterfactual calibration improves zero-shot recognition under object-context shift, especially worst-group accuracy, without retraining or prompt tuning. A second claim is that the method preserves or improves average accuracy rather than trading average performance for robustness. Additional claims are that the approach mitigates gender-context disparity on COCO-GB, improves performance under multiple bias factors on UrbanCars, and adds only negligible inference overhead compared with pixel-level augmentation or diffusion-based counterfactual generation.
+
+---
+
+# Evaluation
+
+This evaluation is method-agnostic: it measures whether a zero-shot vision-language recognizer remains accurate when context is misleading or balanced differently from common object-context correlations.
+
+## Metrics
+
+- **Average accuracy**: percentage of correctly classified examples over the evaluated split. Higher is better.
+- **Worst-group accuracy**: minimum accuracy across predefined object-context groups. Higher is better and is the primary robustness measure on Waterbirds and NICO-style grouped evaluations.
+- **Subgroup accuracy**: accuracy for each subgroup or shift condition, such as female/male groups on COCO-GB or I.D./background-shift/co-object-shift subsets on UrbanCars. Higher is better.
+- **Gender gap**: absolute difference between male and female subgroup accuracies on COCO-GB. Lower is better and should be considered together with average accuracy.
+- **Additional FLOPs per image**: reported inference overhead relative to the CLIP baseline. Lower is better for the efficiency constraint.
+
+## Baselines and Targets
+
+Use the frozen CLIP zero-shot baseline as the main comparison point. For the cleanly identifiable paper-reported ViT-B/16 settings, CLIP reports 77.20% average and 50.93% worst-group accuracy on Waterbirds; 88.70% average and a 6.20% gender gap on COCO-GB v1; and 63.07% average, 37.20% background-shift, and 70.00% co-object-shift accuracy on UrbanCars.
+
+The paper's reported targets for its best ViT-B/16 variants are 89.47% Waterbirds average accuracy, 82.71% Waterbirds worst-group accuracy, 91.40% COCO-GB average accuracy, 0.80% COCO-GB gender gap, 71.87% UrbanCars average accuracy, 48.00% UrbanCars background-shift accuracy, and 78.00% UrbanCars co-object-shift accuracy. Efficiency targets should compare against the reported per-image overheads for representation-level variants, which are around +0.0023 to +0.0033 GFLOPs on ViT-B/16 at M=100.
+
+## Evaluation Protocol
+
+Evaluate frozen OpenCLIP backbones in the same zero-shot setting across Waterbirds, COCO-GB v1, and UrbanCars. Use the official or paper-described test splits and group annotations: Waterbirds landbird/waterbird by land/water background, COCO-GB female/male balanced gender groups, and UrbanCars I.D., background-shift, and co-object-shift subsets. Report all group or subset metrics, not only the average. If NICO is included, report per-class average and worst-context accuracy, but the extracted paper markdown has corrupted class names in the NICO tables, so those values should be rechecked against the PDF before being used as hard targets.
+
+---
+
+# Reproduction Log
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `none` | **Status**: error
+- **Working time**: 12m | **GPU**: 0.0h
+- **Jobs**: 2 total (1 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 14:02] - none
+- Read the paper briefing and official implementation notes for CounterfactualCLIP.
+- Vendored the official implementation and added a Waterbirds runner that uses its PRS hooks and counterfactual TDE scoring.
+- Downloaded the public Waterbirds test parquet and LAION ViT-B/32 checkpoint into `data/downloads/`.
+- Prepared a GPU smoke job on a 256-sample Waterbirds subset; milestone remains `none` until that job completes successfully.
+
+### [2026-06-11 14:10] - none
+- Job `b0a6d5a8-7d8` failed before running the method because `regex` was missing from the container setup.
+- Added `regex` to `environment/setup.sh` and prepared a resubmission of the same smoke test.
+
+</details>
+
+### Iteration 1: gpt-5.5
+- **Milestone**: `core_claim` | **Status**: done
+- **Working time**: 5m | **GPU**: 0.1h
+- **Jobs**: 3 total (2 completed, 1 failed)
+
+<details>
+<summary>Progress Log</summary>
+
+### [2026-06-11 14:02] - none
+- Read the paper briefing and official implementation notes for CounterfactualCLIP.
+- Vendored the official implementation and added a Waterbirds runner that uses its PRS hooks and counterfactual TDE scoring.
+- Downloaded the public Waterbirds test parquet and LAION ViT-B/32 checkpoint into `data/downloads/`.
+- Prepared a GPU smoke job on a 256-sample Waterbirds subset; milestone remained `none` until the job completed.
+
+### [2026-06-11 14:10] - none
+- Job `b0a6d5a8-7d8` failed before running the method because `regex` was missing from the container setup.
+- Added `regex` to `environment/setup.sh` and prepared a resubmission of the same smoke test.
+
+### [2026-06-11 14:49] - core_claim
+- Job `edff705b-0d7` completed the actual CounterfactualCLIP Waterbirds pipeline end-to-end on a 256-sample test subset.
+- The internal-context method improved worst-group accuracy from 18.18% for frozen CLIP to 57.69%, and average accuracy from 60.55% to 69.92%.
+- `python validate.py` passed after aligning `scores.json` method and metric keys with `reference.json`.
+
+### [2026-06-11 15:20] - core_claim
+- Corrected the Waterbirds scoring labels and paper reference values to the ViT-B/32 backbone used by the runnable reproduction.
+- Prepared a full Waterbirds test-split job in a fresh output directory to strengthen the core claim beyond the 256-sample smoke run.
+
+### [2026-06-11 15:35] - core_claim
+- Audited the workspace after handoff: the method implements the paper's representation-level RCC steps, evaluation reads prediction artifacts without importing `method/`, and the reduced-scale scores regenerate from the saved CSV.
+- Fixed `scripts/reproduce.sh` to default to the fresh full-run output directory and force feature extraction, matching `scripts/run.sh`.
+- Prepared another full Waterbirds job because no full-run artifacts were present yet.
+
+### [2026-06-11 16:05] - core_claim
+- Job `6efe959c-974` completed the full 5,794-image Waterbirds ViT-B/32 test split with the actual internal-context CounterfactualCLIP pipeline.
+- Reproduced CLIP at 64.88% average / 34.55% worst-group accuracy and CounterfactualCLIP internal at 81.52% average / 71.65% worst-group accuracy, close to the paper's 81.93% / 71.81%.
+- Extended the evaluator and score files with the four Waterbirds group accuracies from the paper's breakdown table and `python validate.py --compare` passes.
+
+</details>
+
+
+---
+
+# Reproduction Milestones
+
+**Current: core_claim**
+
+## Stop Justification
+- Completed at milestone `core_claim`.
