@@ -32,8 +32,29 @@ from CLIP_utils.factory import create_model_and_transforms, get_tokenizer  # noq
 from CLIP_utils.template.openai_templates import OPENAI_IMAGENET_TEMPLATES  # noqa: E402
 from class_text import DATASET_CLASS_NAMES  # noqa: E402
 from counterfactualCLIP.factory import process_batch  # noqa: E402
+from counterfactualCLIP.scene_embeddings import extract_places_embeddings  # noqa: E402
 from counterfactualCLIP.virtual_scene import SCENE_LIST  # noqa: E402
 from prs_hook import hook_prs_logger  # noqa: E402
+
+
+WATERBIRDS_EXTERNAL_SCENES = [
+    "marsh",
+    "pond",
+    "lake-natural",
+    "river",
+    "swamp",
+    "creek",
+    "canal-natural",
+    "fishpond",
+    "forest-broadleaf",
+    "bamboo_forest",
+    "orchard",
+    "field-cultivated",
+    "field-wild",
+    "pasture",
+    "farm",
+    "forest_path",
+]
 
 
 def parse_args() -> argparse.Namespace:
@@ -52,10 +73,17 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--model", default="ViT-B-32")
     parser.add_argument(
         "--scene-type",
-        choices=["inner_cz", "virtual_cz"],
+        choices=["inner_cz", "virtual_cz", "outer_cz"],
         default="inner_cz",
         help="Counterfactual context source from the paper.",
     )
+    parser.add_argument("--places-root", default="data/downloads/places365_waterbirds_subset")
+    parser.add_argument(
+        "--places-embedding-path",
+        default="data/downloads/places365/ViT-B-32_waterbirds_places_embeddings.h5",
+    )
+    parser.add_argument("--places-samples-per-scene", type=int, default=50)
+    parser.add_argument("--force-places-embeddings", action="store_true")
     parser.add_argument("--batch-size", type=int, default=32)
     parser.add_argument("--score-batch-size", type=int, default=128)
     parser.add_argument("--max-samples", type=int, default=None)
@@ -194,13 +222,53 @@ def create_virtual_scene_embeddings(model, model_name: str, device: torch.device
     return torch.cat(embeddings, dim=0)
 
 
+def ensure_places_embeddings(
+    args: argparse.Namespace,
+    model,
+    preprocess,
+    device: torch.device,
+) -> Path:
+    embedding_path = Path(args.places_embedding_path)
+    if embedding_path.exists() and not args.force_places_embeddings:
+        return embedding_path
+
+    places_root = Path(args.places_root)
+    if not places_root.exists():
+        raise FileNotFoundError(
+            f"Missing external scene subset {places_root}. "
+            "Run data/prepare_places365_subset.py after scripts/download.sh."
+        )
+    ok = extract_places_embeddings(
+        model=model,
+        preprocess=preprocess,
+        places_dir=places_root,
+        output_file=embedding_path,
+        scene_names=WATERBIRDS_EXTERNAL_SCENES,
+        samples_per_scene=args.places_samples_per_scene,
+        batch_size=args.batch_size,
+        device=device,
+    )
+    if not ok:
+        raise RuntimeError(f"Failed to extract Places365 embeddings into {embedding_path}")
+    return embedding_path
+
+
 @torch.no_grad()
-def score_features(args: argparse.Namespace, feature_path: Path, model, device: torch.device) -> Path:
+def score_features(
+    args: argparse.Namespace,
+    feature_path: Path,
+    model,
+    preprocess,
+    device: torch.device,
+) -> Path:
     output_dir = Path(args.output_dir)
     prediction_path = output_dir / "predictions.csv"
     virtual_scene_embeddings = None
+    places_embedding_path = None
     if args.scene_type == "virtual_cz":
         virtual_scene_embeddings = create_virtual_scene_embeddings(model, args.model, device)
+    elif args.scene_type == "outer_cz":
+        places_embedding_path = ensure_places_embeddings(args, model, preprocess, device)
 
     method_args = SimpleNamespace(
         lam_hat=args.lam_hat,
@@ -211,50 +279,59 @@ def score_features(args: argparse.Namespace, feature_path: Path, model, device: 
         bg_threshold=args.bg_threshold,
         fg_threshold=args.fg_threshold,
     )
-    method_name = args.scene_type.replace("_cz", "")
+    method_name = {
+        "inner_cz": "internal",
+        "virtual_cz": "virtual",
+        "outer_cz": "external",
+    }[args.scene_type]
     pred_column = f"pred_counterfactualclip_{method_name}"
     rows = []
-    with h5py.File(feature_path, "r") as h5:
-        text_embeddings = torch.from_numpy(h5["text_embeddings"][:]).to(device)
-        total = h5["labels_info"].shape[0]
-        for start in tqdm(range(0, total, args.score_batch_size), desc="score_rcc"):
-            end = min(start + args.score_batch_size, total)
-            index_list = list(range(start, end))
-            tde_base, tde_cf = process_batch(
-                h5,
-                text_embeddings,
-                None,
-                index_list,
-                method_args,
-                args.max_k,
-            )
-            if text_embeddings.shape[0] <= args.max_k:
-                rcc_logits = (1 - args.lam) * tde_base + args.lam * tde_cf
-            else:
-                rcc_logits = tde_base.clone()
-                topk = torch.topk(torch.softmax(tde_base, dim=-1), args.max_k, dim=-1).indices
-                batch_idx = torch.arange(end - start, device=device).unsqueeze(1)
-                rcc_logits[batch_idx, topk] = (1 - args.lam) * tde_base[batch_idx, topk] + args.lam * tde_cf[batch_idx, topk]
-
-            attentions = torch.from_numpy(h5["attentions"][index_list]).to(device)
-            mlps = torch.from_numpy(h5["mlps"][index_list]).to(device)
-            clip_logits = 100 * torch.matmul(
-                attentions.sum(dim=1) + mlps.sum(dim=1),
-                text_embeddings.T,
-            )
-            labels_info = h5["labels_info"][index_list]
-            clip_pred = clip_logits.argmax(dim=-1).detach().cpu().numpy()
-            rcc_pred = rcc_logits.argmax(dim=-1).detach().cpu().numpy()
-            for offset, (label, place) in enumerate(labels_info):
-                rows.append(
-                    {
-                        "index": start + offset,
-                        "label": int(label),
-                        "place": int(place),
-                        "pred_clip": int(clip_pred[offset]),
-                        pred_column: int(rcc_pred[offset]),
-                    }
+    places_h5 = h5py.File(places_embedding_path, "r") if places_embedding_path else None
+    try:
+        with h5py.File(feature_path, "r") as h5:
+            text_embeddings = torch.from_numpy(h5["text_embeddings"][:]).to(device)
+            total = h5["labels_info"].shape[0]
+            for start in tqdm(range(0, total, args.score_batch_size), desc="score_rcc"):
+                end = min(start + args.score_batch_size, total)
+                index_list = list(range(start, end))
+                tde_base, tde_cf = process_batch(
+                    h5,
+                    text_embeddings,
+                    places_h5,
+                    index_list,
+                    method_args,
+                    args.max_k,
                 )
+                if text_embeddings.shape[0] <= args.max_k:
+                    rcc_logits = (1 - args.lam) * tde_base + args.lam * tde_cf
+                else:
+                    rcc_logits = tde_base.clone()
+                    topk = torch.topk(torch.softmax(tde_base, dim=-1), args.max_k, dim=-1).indices
+                    batch_idx = torch.arange(end - start, device=device).unsqueeze(1)
+                    rcc_logits[batch_idx, topk] = (1 - args.lam) * tde_base[batch_idx, topk] + args.lam * tde_cf[batch_idx, topk]
+
+                attentions = torch.from_numpy(h5["attentions"][index_list]).to(device)
+                mlps = torch.from_numpy(h5["mlps"][index_list]).to(device)
+                clip_logits = 100 * torch.matmul(
+                    attentions.sum(dim=1) + mlps.sum(dim=1),
+                    text_embeddings.T,
+                )
+                labels_info = h5["labels_info"][index_list]
+                clip_pred = clip_logits.argmax(dim=-1).detach().cpu().numpy()
+                rcc_pred = rcc_logits.argmax(dim=-1).detach().cpu().numpy()
+                for offset, (label, place) in enumerate(labels_info):
+                    rows.append(
+                        {
+                            "index": start + offset,
+                            "label": int(label),
+                            "place": int(place),
+                            "pred_clip": int(clip_pred[offset]),
+                            pred_column: int(rcc_pred[offset]),
+                        }
+                    )
+    finally:
+        if places_h5 is not None:
+            places_h5.close()
 
     with prediction_path.open("w", newline="") as f:
         writer = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
@@ -263,6 +340,8 @@ def score_features(args: argparse.Namespace, feature_path: Path, model, device: 
 
     config = vars(args).copy()
     config["feature_path"] = str(feature_path)
+    if places_embedding_path:
+        config["places_embedding_path"] = str(places_embedding_path)
     config["num_samples"] = len(rows)
     (output_dir / "run_config.json").write_text(json.dumps(config, indent=2) + "\n")
     return prediction_path
@@ -275,7 +354,7 @@ def main() -> None:
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model, preprocess = build_model(args, device)
     feature_path = save_features(args, model, preprocess, device)
-    prediction_path = score_features(args, feature_path, model, device)
+    prediction_path = score_features(args, feature_path, model, preprocess, device)
     print(f"Wrote predictions to {prediction_path}")
 
 

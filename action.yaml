@@ -1,5 +1,5 @@
-action: done
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: "Final verification passed at core_claim_plus; fixed evaluator ground-truth handling and download portability, then revalidated with python validate.py --compare."
+notes: "Run Waterbirds ViT-B/32 external-context CounterfactualCLIP using Places365 scene embeddings, then evaluate internal, virtual, and external outputs."

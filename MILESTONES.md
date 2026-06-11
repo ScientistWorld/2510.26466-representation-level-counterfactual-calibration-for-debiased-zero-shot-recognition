@@ -4,6 +4,12 @@
 
 ## Progress Log
 
+### [2026-06-11 16:00] - core_claim_plus
+- Added support for the paper's external-context CounterfactualCLIP path on Waterbirds using Places365 scene image embeddings.
+- Verified and downloaded the required Places365 source archives, prepared the 16-scene Waterbirds subset, and added an idempotent download path.
+- Prepared the next GPU submission to run and evaluate CLIP, internal-context, virtual-context, and external-context Waterbirds artifacts together.
+- Kept the milestone at `core_claim_plus` until the external-context job completes and produces measured scores.
+
 ### [2026-06-11 15:49] - core_claim_plus
 - Completed final verification of the research-gym packaging.
 - Fixed the public evaluator so it hydrates Waterbirds labels and group attributes from the downloaded dataset instead of trusting method-emitted label columns.

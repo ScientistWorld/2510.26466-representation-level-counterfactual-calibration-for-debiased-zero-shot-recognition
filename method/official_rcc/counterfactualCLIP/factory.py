@@ -143,6 +143,8 @@ def process_batch(f_data, text_embeddings, f_places, index_list, args, MAX_K):
             # Process each sample
             selected_scenes_pool = []
             for sc in scene_names.tolist():
+                if isinstance(sc, bytes):
+                    sc = sc.decode("utf-8")
                 scene_embeddings = torch.from_numpy(f_places["scenes"][sc]["embeddings"][:]).to(text_embeddings.device)  
                 selected_scenes = select_scene_embeddings(c_z, c_xj, scene_embeddings,args.select_scene_num)
                 selected_scenes_pool.append(selected_scenes)

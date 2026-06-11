@@ -14,6 +14,8 @@
 - `method/run_waterbirds.py` now supports both the paper's internal-context (`inner_cz`) and virtual-context (`virtual_cz`) variants while reusing extracted PRS features.
 - The full Waterbirds ViT-B/32 virtual-context reproduction ran end-to-end and `python validate.py --compare` passes with CLIP, internal-context, and virtual-context results in one score file.
 - `eval/evaluate_waterbirds.py` now writes all Waterbirds metrics declared in `reference.json`, including familiar-context accuracy, shifted-context accuracy, context gap, and group-accuracy standard deviation.
+- `method/run_waterbirds.py`, `scripts/method.sh`, and `scripts/reproduce.sh` now also support the paper's external-context (`outer_cz`) variant using Places365 scene image embeddings.
+- A deterministic 800-image Places365 Waterbirds scene subset has been prepared under `data/downloads/` from verified Places365 URLs, and `scripts/download.sh` can reproduce the required source files on a fresh clone.
 
 ## Results
 
@@ -34,10 +36,12 @@
 - The completed score surface also shows the paper's constraint side: CLIP has a 49.81 point familiar-vs-shifted context gap, while internal-context CounterfactualCLIP reduces it to 8.46 points and virtual-context CounterfactualCLIP reduces it to 9.15 points.
 - Continuation audit re-ran `python validate.py --compare` locally and restored `core_claim` after the handoff reset.
 - The final validation run passes with CLIP, internal-context, and virtual-context Waterbirds results in `scoring/scores.json`, reaching `core_claim_plus`.
+- The next submitted job runs the Waterbirds ViT-B/32 external-context CounterfactualCLIP variant with 16 Places365 scene contexts and will evaluate CLIP, internal-context, virtual-context, and external-context artifacts together.
 
 ## Remaining
 
-- Higher milestones would require a new dataset or broader secondary claim, such as COCO-GB, UrbanCars, NICO, Places365 external-context calibration, ViT-B/16, or efficiency analysis.
+- The external-context Waterbirds result is prepared but not yet completed; its score must come from the next GPU job before claiming a higher milestone.
+- Higher milestones beyond that would require a new dataset or broader secondary claim, such as COCO-GB, UrbanCars, NICO, ViT-B/16, or efficiency analysis.
 - The current package is a usable research gym for the Waterbirds context-shift claim and includes both the internal and virtual CounterfactualCLIP variants plus the CLIP baseline.
 
 ## Issues
@@ -51,6 +55,7 @@
 - Continuation audit noted foreground/background token thresholds were hidden inside the official factory code. They are now exposed as `--fg-threshold` and `--bg-threshold` with the same defaults used for the validated Waterbirds run.
 - Continuation audit noted generic prediction columns were forced into CounterfactualCLIP method names. Unknown `pred_<method>` columns now evaluate under `<method>`, while known paper columns still map to the reference names.
 - Continuation audit noted the virtual follow-up job assumed cached internal artifacts. `scripts/run.sh` now regenerates the internal-context artifact first if the feature or prediction file is missing.
+- The external-context implementation requires Places365 image embeddings. The workspace now includes a reproducible subset-preparation utility and the run script extracts the embeddings on GPU if they are not already cached.
 
 ## Deviations from Paper
 
@@ -73,3 +78,4 @@
 
 - The first successful job was scaled to 256 Waterbirds test samples for a one-hour smoke test. The final reported score is from the full 5,794-image Waterbirds test split.
 - The packaged reproduction uses the paper's internal-context CounterfactualCLIP variant on ViT-B/32 rather than the ViT-B/16 headline table. This follows the official README's Waterbirds ViT-B/32 command and uses the corresponding LAION OpenCLIP checkpoint.
+- The external-context follow-up uses a deterministic 50-image-per-scene subset from the official Places365 validation split rather than the full Places365 image pool. This preserves the paper's external scene-image calibration procedure while keeping the run within the remaining GPU budget.
