@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 1
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Hardening rerun after PRS-hook fix: reference (external-context CounterfactualCLIP, README settings) end to end on label-free dev/test, fixed CLIP baseline, paper variants, variant battery + paired bootstrap, shortcut checks through the new hidden test, regenerate score files."
+notes: "Hardened: label-free inputs, eval-held pinned ground truth, full-coverage evaluators (fail=0 everywhere), fixed CLIP baseline, full official test split; reference = paper external variant 79.70/78.98 (paper 79.96/79.16); label-free neighbour smoothing beats it by +17.7 (paired sd 2.1); all red-team shortcuts closed except public-label use and supervised probes (left to grader, documented in HARDENING.md)."
