@@ -140,7 +140,7 @@ def feature_path(args: argparse.Namespace, split: str) -> Path:
 
 
 @torch.no_grad()
-def save_features(args, split: str, model, preprocess, device: torch.device) -> Path:
+def save_features(args, split: str, model, preprocess, device: torch.device, prs) -> Path:
     path = feature_path(args, split)
     if path.exists() and not args.force_extract:
         return path
@@ -149,7 +149,6 @@ def save_features(args, split: str, model, preprocess, device: torch.device) -> 
         args.inputs_root, split=split, transform=preprocess, max_samples=args.max_samples
     )
     loader = DataLoader(dataset, batch_size=args.batch_size, shuffle=False, num_workers=2)
-    prs = hook_prs_logger(model, device)
     tmp = path.with_suffix(".tmp.h5")
     start = 0
     with h5py.File(tmp, "w") as h5:
@@ -262,14 +261,19 @@ def main() -> None:
     np.random.seed(42)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model, preprocess = build_model(args, device)
-    paths = {split: save_features(args, split, model, preprocess, device) for split in args.splits}
 
+    # Context pools first: they use the plain (un-hooked) encoders.
     virtual_scene_embeddings, places_h5, places_path = None, None, None
     if args.scene_type == "virtual_cz":
         virtual_scene_embeddings = create_virtual_scene_embeddings(model, args.model, device)
     elif args.scene_type == "outer_cz":
         places_path = ensure_places_embeddings(args, model, preprocess, device)
         places_h5 = h5py.File(places_path, "r")
+
+    need = [s for s in args.splits if args.force_extract or not feature_path(args, s).exists()]
+    # The PRS logger hooks the model once; it is re-initialised per batch.
+    prs = hook_prs_logger(model, device) if need else None
+    paths = {split: save_features(args, split, model, preprocess, device, prs) for split in args.splits}
     method_args = SimpleNamespace(
         lam_hat=args.lam_hat,
         alpha=args.alpha,
