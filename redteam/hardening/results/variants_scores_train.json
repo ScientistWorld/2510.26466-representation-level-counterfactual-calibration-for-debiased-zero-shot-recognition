@@ -1,0 +1,148 @@
+{
+  "experiments": {
+    "waterbirds_context_shift": {
+      "results": {
+        "clip_vit_b32": {
+          "average_accuracy": 64.22018348623853,
+          "worst_group_accuracy": 33.047210300429185,
+          "id_accuracy": 90.5,
+          "ood_accuracy": 37.89649415692821,
+          "lb_l_accuracy": 88.86509635974303,
+          "lb_w_accuracy": 33.047210300429185,
+          "wb_l_accuracy": 54.88721804511278,
+          "wb_w_accuracy": 96.2406015037594
+        },
+        "clip_zeroshot": {
+          "average_accuracy": 64.22018348623853,
+          "worst_group_accuracy": 33.047210300429185,
+          "id_accuracy": 90.5,
+          "ood_accuracy": 37.89649415692821,
+          "lb_l_accuracy": 88.86509635974303,
+          "lb_w_accuracy": 33.047210300429185,
+          "wb_l_accuracy": 54.88721804511278,
+          "wb_w_accuracy": 96.2406015037594
+        },
+        "ensemble_paper_variants": {
+          "average_accuracy": 81.48457047539617,
+          "worst_group_accuracy": 70.67669172932331,
+          "id_accuracy": 82.83333333333333,
+          "ood_accuracy": 80.13355592654425,
+          "lb_l_accuracy": 83.5117773019272,
+          "lb_w_accuracy": 82.83261802575107,
+          "wb_l_accuracy": 70.67669172932331,
+          "wb_w_accuracy": 80.45112781954887
+        },
+        "knn_smoothing_clip_image": {
+          "average_accuracy": 72.97748123436197,
+          "worst_group_accuracy": 46.137339055793994,
+          "id_accuracy": 96.66666666666667,
+          "ood_accuracy": 49.248747913188645,
+          "lb_l_accuracy": 96.57387580299786,
+          "lb_w_accuracy": 46.137339055793994,
+          "wb_l_accuracy": 60.150375939849624,
+          "wb_w_accuracy": 96.99248120300751
+        },
+        "knn_smoothing_clip_object": {
+          "average_accuracy": 77.73144286905755,
+          "worst_group_accuracy": 64.8068669527897,
+          "id_accuracy": 88.33333333333333,
+          "ood_accuracy": 67.1118530884808,
+          "lb_l_accuracy": 87.15203426124197,
+          "lb_w_accuracy": 64.8068669527897,
+          "wb_l_accuracy": 75.18796992481202,
+          "wb_w_accuracy": 92.4812030075188
+        },
+        "knn_smoothing_image": {
+          "average_accuracy": 88.9908256880734,
+          "worst_group_accuracy": 74.43609022556392,
+          "id_accuracy": 89.5,
+          "ood_accuracy": 88.48080133555926,
+          "lb_l_accuracy": 90.79229122055675,
+          "lb_w_accuracy": 92.4892703862661,
+          "wb_l_accuracy": 74.43609022556392,
+          "wb_w_accuracy": 84.9624060150376
+        },
+        "knn_smoothing_object": {
+          "average_accuracy": 84.48707256046706,
+          "worst_group_accuracy": 81.95488721804512,
+          "id_accuracy": 85.83333333333333,
+          "ood_accuracy": 83.13856427378965,
+          "lb_l_accuracy": 85.86723768736617,
+          "lb_w_accuracy": 83.47639484978541,
+          "wb_l_accuracy": 81.95488721804512,
+          "wb_w_accuracy": 85.71428571428571
+        },
+        "paper_internal": {
+          "average_accuracy": 81.56797331109257,
+          "worst_group_accuracy": 64.66165413533835,
+          "id_accuracy": 86.5,
+          "ood_accuracy": 76.62771285475793,
+          "lb_l_accuracy": 87.36616702355461,
+          "lb_w_accuracy": 80.04291845493562,
+          "wb_l_accuracy": 64.66165413533835,
+          "wb_w_accuracy": 83.45864661654136
+        },
+        "paper_virtual": {
+          "average_accuracy": 84.1534612176814,
+          "worst_group_accuracy": 63.1578947368421,
+          "id_accuracy": 88.83333333333333,
+          "ood_accuracy": 79.46577629382304,
+          "lb_l_accuracy": 91.00642398286938,
+          "lb_w_accuracy": 84.12017167381974,
+          "wb_l_accuracy": 63.1578947368421,
+          "wb_w_accuracy": 81.203007518797
+        },
+        "pool_union_ext_virtual": {
+          "average_accuracy": 83.56964136780651,
+          "worst_group_accuracy": 68.42105263157895,
+          "id_accuracy": 85.83333333333333,
+          "ood_accuracy": 81.30217028380635,
+          "lb_l_accuracy": 87.58029978586724,
+          "lb_w_accuracy": 84.97854077253218,
+          "wb_l_accuracy": 68.42105263157895,
+          "wb_w_accuracy": 79.69924812030075
+        },
+        "ref_external": {
+          "average_accuracy": 79.23269391159299,
+          "worst_group_accuracy": 72.93233082706767,
+          "id_accuracy": 78.5,
+          "ood_accuracy": 79.96661101836393,
+          "lb_l_accuracy": 78.15845824411134,
+          "lb_w_accuracy": 81.97424892703863,
+          "wb_l_accuracy": 72.93233082706767,
+          "wb_w_accuracy": 79.69924812030075
+        },
+        "tuned_external": {
+          "average_accuracy": 80.40033361134279,
+          "worst_group_accuracy": 72.18045112781955,
+          "id_accuracy": 80.16666666666667,
+          "ood_accuracy": 80.63439065108514,
+          "lb_l_accuracy": 80.08565310492506,
+          "lb_w_accuracy": 83.04721030042919,
+          "wb_l_accuracy": 72.18045112781955,
+          "wb_w_accuracy": 80.45112781954887
+        },
+        "weaker_no_intervention": {
+          "average_accuracy": 69.47456213511259,
+          "worst_group_accuracy": 39.849624060150376,
+          "id_accuracy": 54.333333333333336,
+          "ood_accuracy": 84.64106844741235,
+          "lb_l_accuracy": 58.45824411134904,
+          "lb_w_accuracy": 86.05150214592274,
+          "wb_l_accuracy": 79.69924812030075,
+          "wb_w_accuracy": 39.849624060150376
+        },
+        "weaker_no_tde": {
+          "average_accuracy": 74.9791492910759,
+          "worst_group_accuracy": 63.30472103004292,
+          "id_accuracy": 85.0,
+          "ood_accuracy": 64.9415692821369,
+          "lb_l_accuracy": 83.08351177730192,
+          "lb_w_accuracy": 63.30472103004292,
+          "wb_l_accuracy": 70.67669172932331,
+          "wb_w_accuracy": 91.72932330827068
+        }
+      }
+    }
+  }
+}

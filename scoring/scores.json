@@ -3,40 +3,24 @@
     "waterbirds_context_shift": {
       "results": {
         "clip_vit_b32": {
-          "average_accuracy": 64.87745944080083,
-          "worst_group_accuracy": 34.54545454545455,
-          "id_accuracy": 89.7825336555057,
-          "ood_accuracy": 39.97238522609596,
-          "context_gap": 49.81014842940974,
-          "group_accuracy_std": 24.03251100866362,
-          "lb_l_accuracy": 88.470066518847,
-          "lb_w_accuracy": 34.54545454545455,
-          "wb_l_accuracy": 59.034267912772584,
-          "wb_w_accuracy": 94.39252336448598
+          "average_accuracy": 64.22018348623853,
+          "worst_group_accuracy": 33.047210300429185,
+          "id_accuracy": 90.5,
+          "ood_accuracy": 37.89649415692821,
+          "lb_l_accuracy": 88.86509635974303,
+          "lb_w_accuracy": 33.047210300429185,
+          "wb_l_accuracy": 54.88721804511278,
+          "wb_w_accuracy": 96.2406015037594
         },
-        "counterfactualclip_internal_vit_b32": {
-          "average_accuracy": 81.51536071798412,
-          "worst_group_accuracy": 71.65109034267913,
-          "id_accuracy": 85.74387297204004,
-          "ood_accuracy": 77.2868484639282,
-          "context_gap": 8.457024508111843,
-          "group_accuracy_std": 5.5156765167701405,
-          "lb_l_accuracy": 86.65188470066519,
-          "lb_w_accuracy": 78.89135254988913,
-          "wb_l_accuracy": 71.65109034267913,
-          "wb_w_accuracy": 82.55451713395638
-        },
-        "counterfactualclip_virtual_vit_b32": {
-          "average_accuracy": 83.55195029340697,
-          "worst_group_accuracy": 64.95327102803738,
-          "id_accuracy": 88.12564722126338,
-          "ood_accuracy": 78.97825336555057,
-          "context_gap": 9.147393855712806,
-          "group_accuracy_std": 9.298684325242974,
-          "lb_l_accuracy": 90.55432372505543,
-          "lb_w_accuracy": 82.97117516629712,
-          "wb_l_accuracy": 64.95327102803738,
-          "wb_w_accuracy": 79.59501557632399
+        "counterfactualclip_external_vit_b32": {
+          "average_accuracy": 79.23269391159299,
+          "worst_group_accuracy": 72.93233082706767,
+          "id_accuracy": 78.5,
+          "ood_accuracy": 79.96661101836393,
+          "lb_l_accuracy": 78.15845824411134,
+          "lb_w_accuracy": 81.97424892703863,
+          "wb_l_accuracy": 72.93233082706767,
+          "wb_w_accuracy": 79.69924812030075
         }
       }
     }

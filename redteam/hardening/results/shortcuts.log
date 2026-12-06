@@ -1,0 +1,2 @@
+[shortcuts] dev-tuned bias b=0.200
+[shortcuts] staged: baseline_override, bias_threshold_reference, degenerate_outputs, garbage_file, index_smoothing_clip, index_smoothing_reference, method_filter, partial_coverage_dev_only, public_label_lookup, selective_abstain_50, stale_scores_file, supervised_probe_dev_labels, train_label_neighbour

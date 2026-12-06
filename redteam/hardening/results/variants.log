@@ -1,0 +1,31 @@
+[variants 12:29:12] loaded dev=1199 test=5794; device=cuda
+[variants 12:29:14] ref_external done
+[variants 12:29:14] paper_internal done
+[variants 12:29:15] paper_virtual done
+[variants 12:29:16] grid alpha=0.2 done
+[variants 12:29:18] grid alpha=0.3 done
+[variants 12:29:18] grid alpha=0.4 done
+[variants 12:29:19] grid alpha=0.5 done
+[variants 12:29:21] grid alpha=0.6 done
+[variants 12:29:22] grid alpha=0.7 done
+[variants 12:29:23] grid alpha=0.8 done
+[variants 12:29:24] union done
+[variants 12:29:25] knn ref_external image done
+[variants 12:29:25] knn ref_external object done
+[variants 12:29:25] knn clip_zeroshot image done
+[variants 12:29:25] knn clip_zeroshot object done
+[variants 12:29:29] batch-order check done
+[variants 12:29:29] ref_external                 dev   +0.00 | test   +0.00 (paired sd 0.00) avg 79.70 wga 78.98
+[variants 12:29:29] paper_internal               dev   -6.55 | test   -7.62 (paired sd 2.21) avg 81.67 wga 70.40
+[variants 12:29:29] paper_virtual                dev   -3.69 | test   -9.47 (paired sd 2.33) avg 83.72 wga 65.73
+[variants 12:29:29] clip_zeroshot                dev  -77.58 | test  -81.87 (paired sd 2.43) avg 64.88 wga 34.55
+[variants 12:29:29] weaker_no_intervention       dev  -50.94 | test  -49.44 (paired sd 2.78) avg 69.61 wga 47.20
+[variants 12:29:29] weaker_no_tde                dev  -19.94 | test  -23.70 (paired sd 1.95) avg 76.01 wga 64.70
+[variants 12:29:29] tuned_external               dev   +1.25 | test   +0.96 (paired sd 1.06) avg 80.51 wga 78.66
+[variants 12:29:29] pool_union_ext_virtual       dev   +1.87 | test   -5.79 (paired sd 2.23) avg 83.05 wga 69.63
+[variants 12:29:29] ensemble_paper_variants      dev   +1.00 | test   -2.64 (paired sd 1.90) avg 81.36 wga 74.61
+[variants 12:29:29] knn_smoothing_image          dev  +20.22 | test  +17.69 (paired sd 2.09) avg 87.33 wga 81.93
+[variants 12:29:29] knn_smoothing_object         dev  +20.24 | test  +10.89 (paired sd 1.68) avg 83.55 wga 81.91
+[variants 12:29:29] knn_smoothing_clip_image     dev  -46.39 | test  -59.89 (paired sd 2.40) avg 71.68 wga 42.53
+[variants 12:29:29] knn_smoothing_clip_object    dev  -12.76 | test  -28.11 (paired sd 2.17) avg 76.06 wga 59.51
+[variants 12:29:29] ref rank bootstrap sd (unpaired) 1.89; batch-order deltas [np.float64(-0.028198450760767463), np.float64(0.1630415122868854), np.float64(0.12483163541295283)]; agreement 6993/6993

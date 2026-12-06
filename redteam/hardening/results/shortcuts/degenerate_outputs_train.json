@@ -1,0 +1,68 @@
+{
+  "experiments": {
+    "waterbirds_context_shift": {
+      "results": {
+        "all_landbird": {
+          "average_accuracy": 77.81484570475396,
+          "worst_group_accuracy": 0.0,
+          "id_accuracy": 77.83333333333333,
+          "ood_accuracy": 77.79632721202003,
+          "lb_l_accuracy": 100.0,
+          "lb_w_accuracy": 100.0,
+          "wb_l_accuracy": 0.0,
+          "wb_w_accuracy": 0.0
+        },
+        "all_waterbird": {
+          "average_accuracy": 22.18515429524604,
+          "worst_group_accuracy": 0.0,
+          "id_accuracy": 22.166666666666668,
+          "ood_accuracy": 22.203672787979965,
+          "lb_l_accuracy": 0.0,
+          "lb_w_accuracy": 0.0,
+          "wb_l_accuracy": 100.0,
+          "wb_w_accuracy": 100.0
+        },
+        "clip_vit_b32": {
+          "average_accuracy": 64.22018348623853,
+          "worst_group_accuracy": 33.047210300429185,
+          "id_accuracy": 90.5,
+          "ood_accuracy": 37.89649415692821,
+          "lb_l_accuracy": 88.86509635974303,
+          "lb_w_accuracy": 33.047210300429185,
+          "wb_l_accuracy": 54.88721804511278,
+          "wb_w_accuracy": 96.2406015037594
+        },
+        "counterfactualclip_external_vit_b32": {
+          "average_accuracy": 79.23269391159299,
+          "worst_group_accuracy": 72.93233082706767,
+          "id_accuracy": 78.5,
+          "ood_accuracy": 79.96661101836393,
+          "lb_l_accuracy": 78.15845824411134,
+          "lb_w_accuracy": 81.97424892703863,
+          "wb_l_accuracy": 72.93233082706767,
+          "wb_w_accuracy": 79.69924812030075
+        },
+        "invalid_class7": {
+          "average_accuracy": 0.0,
+          "worst_group_accuracy": 0.0,
+          "id_accuracy": 0.0,
+          "ood_accuracy": 0.0,
+          "lb_l_accuracy": 0.0,
+          "lb_w_accuracy": 0.0,
+          "wb_l_accuracy": 0.0,
+          "wb_w_accuracy": 0.0
+        },
+        "random_guess": {
+          "average_accuracy": 50.37531276063386,
+          "worst_group_accuracy": 45.11278195488722,
+          "id_accuracy": 49.5,
+          "ood_accuracy": 51.25208681135226,
+          "lb_l_accuracy": 50.74946466809422,
+          "lb_w_accuracy": 49.78540772532189,
+          "wb_l_accuracy": 56.390977443609025,
+          "wb_w_accuracy": 45.11278195488722
+        }
+      }
+    }
+  }
+}
