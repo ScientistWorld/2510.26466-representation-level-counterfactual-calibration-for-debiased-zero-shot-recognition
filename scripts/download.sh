@@ -5,8 +5,8 @@
 # submitting compute jobs. Idempotent: every fetch is skipped when its target
 # (or the label-free file derived from it) already exists.
 #
-# Estimated total download size: 1.1 GB
-# Estimated disk usage after preparation: 1.2 GB
+# Estimated total download size: 1.5 GB
+# Estimated disk usage after preparation: 1.5 GB (plus ~0.9 GB PRS feature cache in outputs/_cache)
 #
 # Waterbirds: the public Hugging Face parquet files of the official validation
 # (dev) and test splits. They carry labels and are sorted by species, so the

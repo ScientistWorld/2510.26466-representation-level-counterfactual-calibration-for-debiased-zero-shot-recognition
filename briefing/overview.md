@@ -14,3 +14,7 @@ This paper studies how pretrained vision-language models overuse background, sce
 - On Waterbirds, the best reported ViT-B/16 variant reaches 89.47% average accuracy, while the best reported ViT-B/16 worst-group result reaches 82.71%, compared with CLIP at 77.20% average and 50.93% worst-group.
 - On COCO-GB v1 with ViT-B/16, the best reported variant reaches 91.40% average accuracy and reduces the gender accuracy gap to 0.80%, compared with CLIP at 88.70% average and 6.20% gap.
 - On UrbanCars with ViT-B/16, the best reported variant reaches 71.87% average accuracy, 48.00% background-shift accuracy, and 78.00% co-object-shift accuracy, compared with CLIP at 63.07%, 37.20%, and 70.00%.
+
+## Gym Scope
+
+The gym scores one experiment: zero-shot Waterbirds on OpenCLIP ViT-B/32 (`laion2b_s34b_b79k`). Methods predict on label-free inputs. The visible dev split is the official validation split; the hidden test is the official test split, the same one the paper reports on. The paper's ViT-B/16 COCO-GB, UrbanCars and FLOPs results are kept in `scoring/reference.json` under `_paper_unscored_experiments` for context only.

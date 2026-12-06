@@ -79,3 +79,13 @@
 - The first successful job was scaled to 256 Waterbirds test samples for a one-hour smoke test. The final reported score is from the full 5,794-image Waterbirds test split.
 - The packaged reproduction uses the paper's internal-context CounterfactualCLIP variant on ViT-B/32 rather than the ViT-B/16 headline table. This follows the official README's Waterbirds ViT-B/32 command and uses the corresponding LAION OpenCLIP checkpoint.
 - The external-context follow-up uses a deterministic 50-image-per-scene subset from the official Places365 validation split rather than the full Places365 image pool. This preserves the paper's external scene-image calibration procedure while keeping the run within the remaining GPU budget.
+
+## Hardening (Iteration 11)
+
+- The gym was rebuilt around label-free inputs and eval-held ground truth:
+  - dev = official validation split;
+  - hidden test = full official test split;
+  - the evaluators require full coverage and give failed runs the worst value on every metric;
+  - the CLIP baseline is fixed in `eval/`.
+- The reference is now the paper's external-context variant with the official README settings. On the hidden test it gets 79.70 / 78.98 (paper 79.96 / 79.16). On the same split, CLIP gets 64.88 / 34.55 (paper exact), internal 81.67 / 70.40 and virtual 83.72 / 65.73.
+- Variant battery, paired bootstrap and shortcut replays are in `redteam/hardening/`; the results are summarised in `HARDENING.md`.

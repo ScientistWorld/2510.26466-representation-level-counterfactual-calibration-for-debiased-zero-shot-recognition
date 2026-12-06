@@ -44,3 +44,9 @@
 - Reproduced CLIP at 64.88% average / 34.55% worst-group accuracy.
 - Reproduced the paper's internal-context CounterfactualCLIP algorithm at 81.52% average / 71.65% worst-group accuracy, close to the paper's 81.93% / 71.81%.
 - Verified `python validate.py --compare` passes with eval/method separation checks.
+
+### [2026-12-06] - core_claim_plus (hardening)
+- Rebuilt the gym's data, ground truth and evaluators against the red-team shortcuts.
+- The reference is now the paper's external-context CounterfactualCLIP on ViT-B/32 with README settings: 79.70 avg / 78.98 WGA on the full official test split (paper 79.96 / 79.16).
+- Also reproduced on the same split: CLIP 64.88 / 34.55 (paper exact), internal 81.67 / 70.40, virtual 83.72 / 65.73.
+- `python validate.py --compare` passes.

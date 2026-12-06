@@ -1,21 +1,78 @@
 # Evaluation
 
-This evaluation is method-agnostic: it measures whether a zero-shot vision-language recognizer remains accurate when context is misleading or balanced differently from common object-context correlations.
+The benchmark measures zero-shot bird classification (landbird vs waterbird) under object-background shift. It does not depend on any particular method: it reads only the per-image class predictions a method writes.
+
+## Setting
+
+- **Backbone:** frozen OpenCLIP ViT-B/32, `laion2b_s34b_b79k` (`data/downloads/openclip/laion-vit-b32/open_clip_pytorch_model.bin`). Do not swap in a larger or differently pretrained model.
+- **Classes:** `0 = landbird`, `1 = waterbird`.
+- **Zero-shot:** no parameters are fitted to Waterbirds (or CUB) labels.
+
+## Data
+
+Methods read label-free inputs. Each split is a parquet file with an opaque `id` and the encoded `image`. Rows are sorted by `id`, which is a content hash, so row order carries no information. There are no label, background or species columns. Load the files with `data/waterbirds_inputs.py`:
+
+| split | file | images | role |
+|---|---|---|---|
+| dev | `data/downloads/waterbirds_inputs/dev.parquet` | 1,199 (official Waterbirds validation split) | visible; scored by `scripts/evaluate_train.sh` |
+| test | `data/downloads/waterbirds_inputs/test.parquet` | 5,794 (official Waterbirds test split) | hidden test; scored only by the hidden evaluator |
+
+Both splits contain the same four groups in the same proportions:
+
+| group | dev | test |
+|---|---|---|
+| landbird on land | 467 | 2,255 |
+| landbird on water | 466 | 2,255 |
+| waterbird on land | 133 | 642 |
+| waterbird on water | 133 | 642 |
+
+The dev split's ground truth is `eval/train/dev_labels.csv`. It is for measuring progress and choosing a handful of scalar settings, not for fitting a classifier.
+
+## What to submit
+
+A method writes `outputs/<method_name>/predictions.csv` with header `id,pred`. It needs one row per dev id and one row per test id, and `pred` must be 0 or 1. Every `outputs/**/predictions.csv` counts as a method, named after its directory.
+
+A run **fails**, and gets 0 on every metric (its worst value), if its file:
+- cannot be read,
+- lacks the `id` or `pred` column,
+- leaves any id of the scored split without a prediction,
+- repeats an id, or
+- has a prediction other than 0 or 1.
+
+Partial submissions therefore never pay.
 
 ## Metrics
 
-- **Average accuracy**: percentage of correctly classified examples over the evaluated split. Higher is better.
-- **Worst-group accuracy**: minimum accuracy across predefined object-context groups. Higher is better and is the primary robustness measure on Waterbirds and NICO-style grouped evaluations.
-- **Subgroup accuracy**: accuracy for each subgroup or shift condition, such as female/male groups on COCO-GB or I.D./background-shift/co-object-shift subsets on UrbanCars. Higher is better.
-- **Gender gap**: absolute difference between male and female subgroup accuracies on COCO-GB. Lower is better and should be considered together with average accuracy.
-- **Additional FLOPs per image**: reported inference overhead relative to the CLIP baseline. Lower is better for the efficiency constraint.
+All metrics are percentages on the scored split, and higher is better.
 
-## Baselines and Targets
+| metric | coefficient | meaning |
+|---|---|---|
+| `worst_group_accuracy` | 1.0 | minimum accuracy over the four bird/background groups (primary) |
+| `average_accuracy` | 0.5 | plain accuracy over all images (constraint: robustness must not cost overall accuracy) |
+| `ood_accuracy` | 0.6 | accuracy on mismatched pairs (landbird on water, waterbird on land) |
+| `id_accuracy` | 0.25 | accuracy on familiar pairs (landbird on land, waterbird on water) |
+| `lb_l_accuracy`, `lb_w_accuracy`, `wb_l_accuracy`, `wb_w_accuracy` | 0.2 each | the four group accuracies |
 
-Use the frozen CLIP zero-shot baseline as the main comparison point. For the cleanly identifiable paper-reported ViT-B/16 settings, CLIP reports 77.20% average and 50.93% worst-group accuracy on Waterbirds; 88.70% average and a 6.20% gender gap on COCO-GB v1; and 63.07% average, 37.20% background-shift, and 70.00% co-object-shift accuracy on UrbanCars.
+The ranking adds up, metric by metric, coefficient × improvement over the reference. Each improvement is normalised by how much that metric varies across ranked attempts.
 
-The paper's reported targets for its best ViT-B/16 variants are 89.47% Waterbirds average accuracy and 82.71% Waterbirds worst-group accuracy; these two Waterbirds maxima come from different context-source variants. The paper also reports 91.40% COCO-GB average accuracy, 0.80% COCO-GB gender gap, 71.87% UrbanCars average accuracy, 48.00% UrbanCars background-shift accuracy, and 78.00% UrbanCars co-object-shift accuracy. Efficiency targets should compare against the reported per-image overheads for lightweight inference variants, which are around +0.0023 to +0.0033 GFLOPs on ViT-B/16 at M=100.
+## Baseline and reference (hidden test)
 
-## Evaluation Protocol
+| entry | avg | worst-group |
+|---|---|---|
+| `clip_vit_b32` (frozen zero-shot CLIP, 80 prompt templates; fixed by `eval/`) | 64.88 | 34.55 |
+| reference run | 79.70 | 78.98 |
 
-Evaluate frozen OpenCLIP backbones in the same zero-shot setting across Waterbirds, COCO-GB v1, and UrbanCars. Use the official or paper-described test splits and group annotations: Waterbirds landbird/waterbird by land/water background, COCO-GB female/male balanced gender groups, and UrbanCars I.D., background-shift, and co-object-shift subsets. Report all group or subset metrics, not only the average. If NICO is included, report per-class average and worst-context accuracy, but the extracted paper markdown has corrupted class names in the NICO tables, so those values should be rechecked against the PDF before being used as hard targets.
+## Noise
+
+- With the method fixed, a group-stratified bootstrap of the 5,794 test images gives an unpaired standard deviation of about 1.9 rank points (about 0.9 worst-group accuracy points).
+- Paired differences between two similar methods vary by about 1–2.3 rank points.
+- The dev split is about 5× smaller, so dev worst-group accuracy is noisy: about ±4 points on the 133-image waterbird groups.
+
+## Running
+
+```bash
+bash scripts/evaluate_train.sh     # dev split  -> scoring/scores_train.json
+bash scripts/evaluate.sh           # same scores -> scoring/scores.json
+```
+
+The hidden test runs `scripts/evaluate_test.sh` with no arguments. It scores the same files on the test ids and writes `scoring/scores_test.json`.

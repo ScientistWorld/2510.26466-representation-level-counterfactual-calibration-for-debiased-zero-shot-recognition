@@ -1,3 +1,5 @@
+> **Superseded.** This report describes the pre-hardening gym (internal-context reference, half-test split, labels in the data parquet). The current design and its checks are in `HARDENING.md`.
+
 # Verification Report
 
 ## Initial Assessment

@@ -37,8 +37,8 @@ HERE = Path(__file__).resolve().parent
 LABELS_PATH = HERE / "test_labels.csv"
 BASELINE_DIR = HERE / "baselines"
 EXPERIMENT = "waterbirds_context_shift"
-# Integrity pin for the committed ground truth (set once the file is built).
-EXPECTED_LABELS_SHA256 = None
+# Integrity pin for the committed ground truth.
+EXPECTED_LABELS_SHA256 = "a5d86fc17e442fa92f05b9c2cd7bce244a60d977a54becb51e58f993bdf0cc37"
 EXPECTED_ROWS = 5794
 
 GROUPS = {

@@ -15,3 +15,14 @@ The final prediction combines two score sources. First, a Total Direct Effect st
 ## Main Claims
 
 The primary claim is that representation-level counterfactual calibration improves zero-shot recognition under object-context shift, especially worst-group accuracy, without retraining or prompt tuning. A second claim is that the method preserves or improves average accuracy rather than trading average performance for robustness. Additional claims are that the approach mitigates gender-context disparity on COCO-GB, improves performance under multiple bias factors on UrbanCars, and adds only negligible inference overhead compared with pixel-level augmentation or diffusion-based counterfactual generation.
+
+## Gym Reference Run
+
+The gym's reference is the paper's **external-context** variant on ViT-B/32. It is the variant behind the paper's ViT-B/32 headline worst-group gain, and it ranks highest of the three under this gym's worst-group-weighted rubric. It uses the official README settings: alpha 0.4, lam_hat 1.1, lam 0.8, batch 200, 50 contexts per scene. The context pool is 16 Places365 scenes × 50 validation images, which matches the paper's 800-image pool (App. C.2). Images are processed in the order of the label-free input files, in batches of 200. Run it with `bash scripts/method.sh`; the code is in `method/run_waterbirds.py` and `method/official_rcc/`.
+
+| run (hidden test, 5,794 images) | avg | worst-group | paper (Tab. 1) |
+|---|---|---|---|
+| frozen CLIP | 64.88 | 34.55 | 64.88 / 34.55 |
+| external (reference) | 79.70 | 78.98 | 79.96 / 79.16 |
+| internal (batch 200, 40 contexts) | 81.67 | 70.40 | 81.93 / 71.81 |
+| virtual (batch 300, 270 contexts) | 83.72 | 65.73 | 83.69 / 65.73 |

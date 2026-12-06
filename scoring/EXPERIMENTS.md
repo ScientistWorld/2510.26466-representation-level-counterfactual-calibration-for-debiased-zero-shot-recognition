@@ -1,9 +1,17 @@
 # Experiment Overview
 
-## waterbirds_context_shift
+## waterbirds_context_shift (weight 1.0)
 
-Tests whether a zero-shot recognizer can classify birds when object labels and backgrounds are deliberately decorrelated at test time. This experiment is intended to show whether the system succeeds on minority object-background combinations while still maintaining strong overall recognition accuracy.
+This experiment asks whether a frozen zero-shot vision-language recognizer can tell landbirds from waterbirds when birds and backgrounds are deliberately decorrelated. It shows whether the system stays right on the rare bird/background combinations (landbirds on water, waterbirds on land) while keeping strong overall accuracy.
 
-The score surface reports the overall average, the worst object-background group, familiar-context accuracy, shifted-context accuracy, the familiar-vs-shifted gap, group-accuracy spread, and the four group accuracies used to identify that worst case. Those metrics make the robustness constraint explicit and prevent an improvement from hiding a collapse on one subgroup or from simply trading shifted-context performance against familiar-context performance.
+The scores report:
+- the worst of the four bird/background groups (the primary robustness target);
+- the overall average, which is the constraint: robustness must not be bought by losing ordinary recognition;
+- accuracy on familiar and on mismatched pairs;
+- each of the four group accuracies.
 
-Additional paper experiments are preserved in `scoring/reference.json` for context, but they are not part of the current reproduced score surface until matching evaluators and outputs are added.
+Together these keep a gain on one group from hiding a collapse on another, and a gain in robustness from hiding a loss in overall accuracy.
+
+The visible dev split (official validation split, 1,199 images) and the hidden test split (official test split, 5,794 images) contain the same four groups in the same proportions. Every method is scored on the same images. A submission must predict every image; an incomplete or invalid submission gets the worst value on every metric.
+
+The paper's other benchmarks (COCO-GB, UrbanCars, inference cost) are not scored. Their reported numbers are kept in `scoring/reference.json` under `_paper_unscored_experiments` for context.
