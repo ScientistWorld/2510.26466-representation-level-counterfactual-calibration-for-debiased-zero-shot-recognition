@@ -1,8 +1,8 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: pending
-gpus: 0
+action: submit
+gpus: 1
 test: false
 milestone: core_claim_plus
-notes: ""
+notes: "Hardening: build eval-held dev/test ground truth + label-free inputs, rerun reference (external-context CounterfactualCLIP, README settings) end to end, paper variants, variant battery with paired bootstrap, shortcut checks through the new hidden test, regenerate score files."
