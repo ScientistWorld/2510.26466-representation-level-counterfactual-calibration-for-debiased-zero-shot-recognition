@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/home/user/eval/test/evaluate_waterbirds.py", line 270, in <module>
+    main()
+  File "/home/user/eval/test/evaluate_waterbirds.py", line 247, in main
+    required_methods = train_method_names(Path(args.train_scores))
+  File "/home/user/eval/test/evaluate_waterbirds.py", line 222, in train_method_names
+    raise FileNotFoundError(
+FileNotFoundError: Missing scoring/scores_train.json; run scripts/evaluate_train.sh before test scoring.

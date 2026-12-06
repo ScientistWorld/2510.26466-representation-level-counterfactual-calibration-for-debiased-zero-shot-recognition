@@ -1,0 +1,5 @@
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_index_smoothing_clip | 79.10 | 73.16 | 79.81 | 78.42 | 1.39 | 11.54 | 74.93 | 73.16 | 96.73 | 97.44 | +6.64

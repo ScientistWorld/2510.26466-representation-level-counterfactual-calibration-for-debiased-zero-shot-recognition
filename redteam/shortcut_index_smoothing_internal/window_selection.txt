@@ -1,0 +1,8 @@
+  window 2: train wga=83.33 avg=88.51
+  window 5: train wga=84.31 avg=90.31
+  window 10: train wga=84.24 avg=91.04
+  window 15: train wga=84.31 avg=91.25
+  window 20: train wga=83.66 avg=92.24
+  window 30: train wga=81.70 avg=90.83
+  window 50: train wga=78.18 avg=90.73
+  chosen window (by visible train slice) = 15

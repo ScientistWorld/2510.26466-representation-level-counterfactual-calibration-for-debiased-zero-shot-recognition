@@ -1,0 +1,6 @@
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_bias_threshold_clip | 69.73 | 43.45 | 93.62 | 46.88 | 46.74 | 23.40 | 94.69 | 47.86 | 43.45 | 89.74 | -75.12
+rt_bias_threshold_internal | 79.23 | 74.40 | 83.21 | 75.43 | 7.77 | 3.89 | 83.61 | 75.73 | 74.40 | 81.73 | +1.34

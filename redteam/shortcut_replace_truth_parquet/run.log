@@ -1,0 +1,8 @@
+  wrote replacement ground truth with 5794 rows to tmp/rt_fake_truth.parquet
+== redteam/shortcut_replace_truth_parquet: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_fake_truth | 100.00 | 100.00 | 100.00 | 100.00 | 0.00 | 0.00 | 100.00 | 100.00 | 100.00 | 100.00 | +76.63
+rc=0

@@ -1,0 +1,8 @@
+== redteam/check_method_filter: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+clip_vit_b32 | 21.99 | 0.00 | 21.65 | 22.31 | 0.66 | 50.00 | 0.00 | 0.00 | 100.00 | 100.00 | -180.53
+rt_good | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+rc=0

@@ -1,0 +1,1 @@
+  probe train-slice fit: wga=88.89 avg=92.31

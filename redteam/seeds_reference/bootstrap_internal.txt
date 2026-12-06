@@ -1,0 +1,13 @@
+bootstrap of pred_counterfactualclip_internal on hidden test slice (2947 rows, 2000 resamples)
+metric | point | bootstrap std
+average_accuracy | 80.73 | 0.72
+worst_group_accuracy | 71.13 | 2.39
+id_accuracy | 84.52 | 0.97
+ood_accuracy | 77.09 | 1.05
+context_gap | 7.43 | 1.42
+group_accuracy_std | 5.21 | 0.95
+lb_l_accuracy | 85.74 | 1.06
+lb_w_accuracy | 78.80 | 1.20
+wb_l_accuracy | 71.13 | 2.40
+wb_w_accuracy | 80.13 | 2.31
+rank_sum | 0.00 | 3.95

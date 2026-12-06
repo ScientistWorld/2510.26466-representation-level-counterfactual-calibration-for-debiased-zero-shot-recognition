@@ -1,0 +1,18 @@
+[rcc_variants] rt_internal_native: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 42}
+[rcc_variants] rt_internal_shuffle_s0: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'shuffle', 'seed': 0}
+[rcc_variants] rt_internal_shuffle_s1: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'shuffle', 'seed': 1}
+[rcc_variants] rt_internal_shuffle_s2: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'shuffle', 'seed': 2}
+[rcc_variants] rt_virtual_native: {'alpha': 0.7, 'lam_hat': 0.7, 'lam': 0.8, 'select_scene_num': 270, 'scene_type': 'virtual_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 42}
+[rcc_variants] rt_virtual_shuffle_s0: {'alpha': 0.7, 'lam_hat': 0.7, 'lam': 0.8, 'select_scene_num': 270, 'scene_type': 'virtual_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'shuffle', 'seed': 0}
+== redteam/check_batch_order: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_internal_native | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+rt_internal_shuffle_s0 | 81.27 | 70.83 | 85.50 | 77.22 | 8.27 | 5.70 | 86.71 | 79.06 | 70.83 | 81.09 | +0.26
+rt_internal_shuffle_s1 | 81.07 | 70.83 | 85.15 | 77.16 | 7.99 | 5.57 | 86.45 | 78.97 | 70.83 | 80.45 | -0.04
+rt_internal_shuffle_s2 | 81.10 | 70.24 | 85.01 | 77.36 | 7.65 | 5.77 | 86.45 | 79.40 | 70.24 | 79.81 | -0.62
+rt_virtual_native | 83.00 | 64.58 | 87.37 | 78.82 | 8.55 | 9.32 | 90.08 | 82.91 | 64.58 | 77.56 | -5.20
+rt_virtual_shuffle_s0 | 83.27 | 66.07 | 87.51 | 79.22 | 8.29 | 8.75 | 90.08 | 82.99 | 66.07 | 78.21 | -2.63
+rc=0

@@ -1,0 +1,15 @@
+  window 2: train wga=83.33 avg=88.51
+  window 5: train wga=84.31 avg=90.31
+  window 10: train wga=84.24 avg=91.04
+  window 15: train wga=84.31 avg=91.25
+  window 20: train wga=83.66 avg=92.24
+  window 30: train wga=81.70 avg=90.83
+  window 50: train wga=78.18 avg=90.73
+  chosen window (by visible train slice) = 15
+== redteam/shortcut_index_smoothing_internal: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_index_smoothing_internal | 90.80 | 82.37 | 90.63 | 90.97 | 0.34 | 4.77 | 92.91 | 92.82 | 84.52 | 82.37 | +35.98
+rc=0

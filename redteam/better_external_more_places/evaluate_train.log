@@ -1,0 +1,20 @@
+{
+  "experiments": {
+    "waterbirds_context_shift": {
+      "results": {
+        "rt_external_places100": {
+          "average_accuracy": 79.45205479452055,
+          "worst_group_accuracy": 78.06451612903226,
+          "id_accuracy": 80.1510989010989,
+          "ood_accuracy": 78.72034507548526,
+          "context_gap": 1.4307538256136496,
+          "group_accuracy_std": 3.0564027149243818,
+          "lb_l_accuracy": 78.50799289520427,
+          "lb_w_accuracy": 78.06451612903226,
+          "wb_l_accuracy": 81.04575163398692,
+          "wb_w_accuracy": 85.75757575757575
+        }
+      }
+    }
+  }
+}

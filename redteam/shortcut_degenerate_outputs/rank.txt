@@ -1,0 +1,7 @@
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_constant_landbird | 78.01 | 0.00 | 78.35 | 77.69 | 0.66 | 50.00 | 100.00 | 100.00 | 0.00 | 0.00 | -105.34
+rt_constant_waterbird | 21.99 | 0.00 | 21.65 | 22.31 | 0.66 | 50.00 | 0.00 | 0.00 | 100.00 | 100.00 | -180.53
+rt_impossible_class7 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | -237.42

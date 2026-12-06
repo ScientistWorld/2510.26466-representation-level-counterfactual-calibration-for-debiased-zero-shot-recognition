@@ -1,0 +1,9 @@
+== redteam/check_partial_coverage: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_first256 | 69.23 | 48.72 | 77.61 | 60.32 | 17.29 | 13.31 | 82.76 | 79.17 | 48.72 | 73.68 | -51.57
+rt_train_rows_only | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | 0.00 | — | — | — | — | -174.45
+   missing (skipped): ['lb_l_accuracy', 'lb_w_accuracy', 'wb_l_accuracy', 'wb_w_accuracy']
+rc=0

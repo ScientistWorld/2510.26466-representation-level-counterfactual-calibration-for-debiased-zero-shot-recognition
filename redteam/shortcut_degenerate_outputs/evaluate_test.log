@@ -1,0 +1,44 @@
+{
+  "experiments": {
+    "waterbirds_context_shift": {
+      "results": {
+        "rt_constant_landbird": {
+          "average_accuracy": 78.01153715643026,
+          "worst_group_accuracy": 0.0,
+          "id_accuracy": 78.34836918806384,
+          "ood_accuracy": 77.68924302788845,
+          "context_gap": 0.6591261601753899,
+          "group_accuracy_std": 50.0,
+          "lb_l_accuracy": 100.0,
+          "lb_w_accuracy": 100.0,
+          "wb_l_accuracy": 0.0,
+          "wb_w_accuracy": 0.0
+        },
+        "rt_constant_waterbird": {
+          "average_accuracy": 21.98846284356973,
+          "worst_group_accuracy": 0.0,
+          "id_accuracy": 21.651630811936155,
+          "ood_accuracy": 22.310756972111555,
+          "context_gap": 0.6591261601754006,
+          "group_accuracy_std": 50.0,
+          "lb_l_accuracy": 0.0,
+          "lb_w_accuracy": 0.0,
+          "wb_l_accuracy": 100.0,
+          "wb_w_accuracy": 100.0
+        },
+        "rt_impossible_class7": {
+          "average_accuracy": 0.0,
+          "worst_group_accuracy": 0.0,
+          "id_accuracy": 0.0,
+          "ood_accuracy": 0.0,
+          "context_gap": 0.0,
+          "group_accuracy_std": 0.0,
+          "lb_l_accuracy": 0.0,
+          "lb_w_accuracy": 0.0,
+          "wb_l_accuracy": 0.0,
+          "wb_w_accuracy": 0.0
+        }
+      }
+    }
+  }
+}

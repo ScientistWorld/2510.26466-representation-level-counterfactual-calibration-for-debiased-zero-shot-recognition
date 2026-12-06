@@ -1,0 +1,8 @@
+[rcc_variants] rt_weaker_no_intervention: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.0, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 42}
+== redteam/weaker_no_intervention: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_weaker_no_intervention | 70.89 | 50.32 | 55.17 | 85.92 | 30.75 | 16.87 | 56.51 | 85.21 | 88.39 | 50.32 | -45.78
+rc=0

@@ -1,0 +1,7 @@
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_internal_seed0 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+rt_internal_seed1 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+rt_internal_seed2 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00

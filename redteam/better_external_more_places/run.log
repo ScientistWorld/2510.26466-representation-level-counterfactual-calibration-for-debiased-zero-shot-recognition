@@ -1,0 +1,40 @@
+marsh: 100
+pond: 100
+lake-natural: 100
+river: 100
+swamp: 100
+creek: 100
+canal-natural: 100
+fishpond: 100
+forest-broadleaf: 100
+bamboo_forest: 100
+orchard: 100
+field-cultivated: 100
+field-wild: 100
+pasture: 100
+farm: 100
+forest_path: 100
+Processing scene marsh:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene marsh:  25%|██▌       | 1/4 [00:05<00:16,  5.37s/it]Processing scene marsh:  50%|█████     | 2/4 [00:11<00:11,  5.68s/it]Processing scene marsh:  75%|███████▌  | 3/4 [00:16<00:05,  5.35s/it]Processing scene marsh: 100%|██████████| 4/4 [00:18<00:00,  4.30s/it]Processing scene marsh: 100%|██████████| 4/4 [00:18<00:00,  4.73s/it]
+Processing scene pond:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene pond:  25%|██▌       | 1/4 [00:05<00:17,  5.82s/it]Processing scene pond:  50%|█████     | 2/4 [00:11<00:11,  5.69s/it]Processing scene pond:  75%|███████▌  | 3/4 [00:17<00:05,  5.65s/it]Processing scene pond: 100%|██████████| 4/4 [00:20<00:00,  4.99s/it]Processing scene pond: 100%|██████████| 4/4 [00:20<00:00,  5.25s/it]
+Processing scene lake-natural:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene lake-natural:  25%|██▌       | 1/4 [00:05<00:15,  5.33s/it]Processing scene lake-natural:  50%|█████     | 2/4 [00:10<00:10,  5.12s/it]Processing scene lake-natural:  75%|███████▌  | 3/4 [00:16<00:05,  5.56s/it]Processing scene lake-natural: 100%|██████████| 4/4 [00:19<00:00,  4.40s/it]Processing scene lake-natural: 100%|██████████| 4/4 [00:19<00:00,  4.75s/it]
+Processing scene river:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene river:  25%|██▌       | 1/4 [00:04<00:14,  4.95s/it]Processing scene river:  50%|█████     | 2/4 [00:09<00:09,  4.62s/it]Processing scene river:  75%|███████▌  | 3/4 [00:15<00:05,  5.27s/it]Processing scene river: 100%|██████████| 4/4 [00:18<00:00,  4.36s/it]Processing scene river: 100%|██████████| 4/4 [00:18<00:00,  4.58s/it]
+Processing scene swamp:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene swamp:  25%|██▌       | 1/4 [00:04<00:14,  4.75s/it]Processing scene swamp:  50%|█████     | 2/4 [00:09<00:09,  4.94s/it]Processing scene swamp:  75%|███████▌  | 3/4 [00:15<00:05,  5.27s/it]Processing scene swamp: 100%|██████████| 4/4 [00:18<00:00,  4.53s/it]Processing scene swamp: 100%|██████████| 4/4 [00:18<00:00,  4.72s/it]
+Processing scene creek:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene creek:  25%|██▌       | 1/4 [00:04<00:13,  4.63s/it]Processing scene creek:  50%|█████     | 2/4 [00:09<00:10,  5.06s/it]Processing scene creek:  75%|███████▌  | 3/4 [00:15<00:05,  5.17s/it]Processing scene creek: 100%|██████████| 4/4 [00:16<00:00,  3.73s/it]Processing scene creek: 100%|██████████| 4/4 [00:16<00:00,  4.21s/it]
+Processing scene canal-natural:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene canal-natural:  25%|██▌       | 1/4 [00:05<00:17,  5.92s/it]Processing scene canal-natural:  50%|█████     | 2/4 [00:11<00:11,  5.74s/it]Processing scene canal-natural:  75%|███████▌  | 3/4 [00:16<00:05,  5.49s/it]Processing scene canal-natural: 100%|██████████| 4/4 [00:18<00:00,  4.20s/it]Processing scene canal-natural: 100%|██████████| 4/4 [00:18<00:00,  4.74s/it]
+Processing scene fishpond:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene fishpond:  25%|██▌       | 1/4 [00:04<00:12,  4.00s/it]Processing scene fishpond:  50%|█████     | 2/4 [00:09<00:09,  4.66s/it]Processing scene fishpond:  75%|███████▌  | 3/4 [00:14<00:04,  4.78s/it]Processing scene fishpond: 100%|██████████| 4/4 [00:17<00:00,  4.09s/it]Processing scene fishpond: 100%|██████████| 4/4 [00:17<00:00,  4.27s/it]
+Processing scene forest-broadleaf:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene forest-broadleaf:  25%|██▌       | 1/4 [00:05<00:17,  5.74s/it]Processing scene forest-broadleaf:  50%|█████     | 2/4 [00:11<00:10,  5.48s/it]Processing scene forest-broadleaf:  75%|███████▌  | 3/4 [00:16<00:05,  5.44s/it]Processing scene forest-broadleaf: 100%|██████████| 4/4 [00:18<00:00,  4.30s/it]Processing scene forest-broadleaf: 100%|██████████| 4/4 [00:18<00:00,  4.75s/it]
+Processing scene bamboo_forest:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene bamboo_forest:  25%|██▌       | 1/4 [00:05<00:17,  5.88s/it]Processing scene bamboo_forest:  50%|█████     | 2/4 [00:10<00:10,  5.36s/it]Processing scene bamboo_forest:  75%|███████▌  | 3/4 [00:16<00:05,  5.29s/it]Processing scene bamboo_forest: 100%|██████████| 4/4 [00:19<00:00,  4.39s/it]Processing scene bamboo_forest: 100%|██████████| 4/4 [00:19<00:00,  4.78s/it]
+Processing scene orchard:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene orchard:  25%|██▌       | 1/4 [00:05<00:16,  5.47s/it]Processing scene orchard:  50%|█████     | 2/4 [00:10<00:10,  5.33s/it]Processing scene orchard:  75%|███████▌  | 3/4 [00:15<00:05,  5.24s/it]Processing scene orchard: 100%|██████████| 4/4 [00:19<00:00,  4.59s/it]Processing scene orchard: 100%|██████████| 4/4 [00:19<00:00,  4.86s/it]
+Processing scene field-cultivated:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene field-cultivated:  25%|██▌       | 1/4 [00:05<00:15,  5.13s/it]Processing scene field-cultivated:  50%|█████     | 2/4 [00:10<00:10,  5.25s/it]Processing scene field-cultivated:  75%|███████▌  | 3/4 [00:15<00:05,  5.36s/it]Processing scene field-cultivated: 100%|██████████| 4/4 [00:18<00:00,  4.34s/it]Processing scene field-cultivated: 100%|██████████| 4/4 [00:18<00:00,  4.68s/it]
+Processing scene field-wild:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene field-wild:  25%|██▌       | 1/4 [00:05<00:16,  5.36s/it]Processing scene field-wild:  50%|█████     | 2/4 [00:10<00:10,  5.40s/it]Processing scene field-wild:  75%|███████▌  | 3/4 [00:16<00:05,  5.42s/it]Processing scene field-wild: 100%|██████████| 4/4 [00:19<00:00,  4.49s/it]Processing scene field-wild: 100%|██████████| 4/4 [00:19<00:00,  4.82s/it]
+Processing scene pasture:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene pasture:  25%|██▌       | 1/4 [00:05<00:15,  5.04s/it]Processing scene pasture:  50%|█████     | 2/4 [00:11<00:11,  5.59s/it]Processing scene pasture:  75%|███████▌  | 3/4 [00:16<00:05,  5.41s/it]Processing scene pasture: 100%|██████████| 4/4 [00:18<00:00,  4.35s/it]Processing scene pasture: 100%|██████████| 4/4 [00:18<00:00,  4.73s/it]
+Processing scene farm:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene farm:  25%|██▌       | 1/4 [00:05<00:15,  5.16s/it]Processing scene farm:  50%|█████     | 2/4 [00:11<00:11,  6.00s/it]Processing scene farm:  75%|███████▌  | 3/4 [00:17<00:05,  5.75s/it]Processing scene farm: 100%|██████████| 4/4 [00:20<00:00,  4.64s/it]Processing scene farm: 100%|██████████| 4/4 [00:20<00:00,  5.04s/it]
+Processing scene forest_path:   0%|          | 0/4 [00:00<?, ?it/s]Processing scene forest_path:  25%|██▌       | 1/4 [00:05<00:15,  5.23s/it]Processing scene forest_path:  50%|█████     | 2/4 [00:10<00:10,  5.30s/it]Processing scene forest_path:  75%|███████▌  | 3/4 [00:15<00:05,  5.16s/it]Processing scene forest_path: 100%|██████████| 4/4 [00:18<00:00,  4.26s/it]Processing scene forest_path: 100%|██████████| 4/4 [00:18<00:00,  4.61s/it]
+[rcc_variants] rt_external_places100: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 50, 'scene_type': 'outer_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 42}
+== redteam/better_external_more_places: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_external_places100 | 78.28 | 76.97 | 77.45 | 79.08 | 1.64 | 1.78 | 76.97 | 78.29 | 81.85 | 79.17 | +7.00
+rc=0

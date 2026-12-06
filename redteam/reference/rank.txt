@@ -1,0 +1,7 @@
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+clip_vit_b32 | 64.74 | 35.64 | 89.66 | 40.90 | 48.76 | 23.50 | 88.49 | 35.64 | 59.23 | 93.91 | -90.38
+counterfactualclip_internal_vit_b32 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+counterfactualclip_virtual_vit_b32 | 83.00 | 64.58 | 87.37 | 78.82 | 8.55 | 9.32 | 90.08 | 82.91 | 64.58 | 77.56 | -5.20

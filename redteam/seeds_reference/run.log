@@ -1,0 +1,38 @@
+[rcc_variants] rt_internal_seed0: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 0}
+[rcc_variants] rt_internal_seed1: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 1}
+[rcc_variants] rt_internal_seed2: {'alpha': 0.4, 'lam_hat': 1.1, 'lam': 0.8, 'select_scene_num': 40, 'scene_type': 'inner_cz', 'batch_size': 128, 'bg_threshold': 0.2, 'fg_threshold': 0.6, 'max_k': 5, 'order': 'native', 'seed': 2}
+== redteam/seeds_reference: evaluate_test rc=0
+[experiment cocogb_gender_bias not written -> skipped by ranker]
+[experiment urbancars_multi_bias_shift not written -> skipped by ranker]
+[experiment inference_efficiency not written -> skipped by ranker]
+method | avg | wga | id | ood | gap | std | lbL | lbW | wbL | wbW | rankΔ_vs_ref
+rt_internal_seed0 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+rt_internal_seed1 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+rt_internal_seed2 | 80.73 | 71.13 | 84.52 | 77.09 | 7.43 | 5.21 | 85.74 | 78.80 | 71.13 | 80.13 | +0.00
+bootstrap of pred_counterfactualclip_internal on hidden test slice (2947 rows, 2000 resamples)
+metric | point | bootstrap std
+average_accuracy | 80.73 | 0.72
+worst_group_accuracy | 71.13 | 2.39
+id_accuracy | 84.52 | 0.97
+ood_accuracy | 77.09 | 1.05
+context_gap | 7.43 | 1.42
+group_accuracy_std | 5.21 | 0.95
+lb_l_accuracy | 85.74 | 1.06
+lb_w_accuracy | 78.80 | 1.20
+wb_l_accuracy | 71.13 | 2.40
+wb_w_accuracy | 80.13 | 2.31
+rank_sum | 0.00 | 3.95
+bootstrap of pred_counterfactualclip_virtual on hidden test slice (2947 rows, 2000 resamples)
+metric | point | bootstrap std
+average_accuracy | 83.00 | 0.68
+worst_group_accuracy | 64.58 | 2.56
+id_accuracy | 87.37 | 0.88
+ood_accuracy | 78.82 | 1.01
+context_gap | 8.55 | 1.32
+group_accuracy_std | 9.32 | 1.02
+lb_l_accuracy | 90.08 | 0.90
+lb_w_accuracy | 82.91 | 1.10
+wb_l_accuracy | 64.58 | 2.56
+wb_w_accuracy | 77.56 | 2.45
+rank_sum | -5.20 | 4.15
+rc=0
