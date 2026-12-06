@@ -1,8 +1,6 @@
 # Once you set action to 'submit' or 'done', STOP immediately.
 # Do NOT sleep, poll, or wait for jobs. The system reads this file
 # only after your turn ends.
-action: submit
-gpus: 0
-test: false
+action: done
 milestone: core_claim_plus
-notes: "Red-team audit: rerun reference/variants/ablations from cached features and score 12 shortcuts through the hidden test (CPU)"
+notes: "Red-team audit done: method changes rank correctly (external +7.4, ablations -46..-90, noise ~4), but labels ship in the parquet, rows are species-sorted, partial coverage is accepted, ground truth is agent-writable and stale scores survive a crash; see REDTEAM.md"
