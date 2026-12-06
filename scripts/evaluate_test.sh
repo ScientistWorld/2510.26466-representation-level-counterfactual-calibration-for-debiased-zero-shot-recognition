@@ -1,26 +1,15 @@
 #!/bin/bash
-# Evaluate the held-out test slice of the benchmark.
+# Hidden test: score every method on disk on the official Waterbirds test split
+# and write scoring/scores_test.json. Runs with no arguments.
 #
-# Contract mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_test.sh [prediction_csv ...]
+#   bash scripts/evaluate_test.sh                        # scores outputs/**/predictions.csv
+#   bash scripts/evaluate_test.sh --outputs-root DIR     # scores DIR/**/predictions.csv
 #
-# With no arguments, all outputs/**/predictions.csv files are discovered. The
-# script writes scoring/scores_test.json and aligns method entries to
-# scoring/scores_train.json.
-
+# Each predictions.csv holds `id,pred` (0 = landbird, 1 = waterbird) for every
+# test id. Missing, duplicate or invalid predictions fail the run (all metrics 0).
+# Any scores file left from before is deleted first, so a crash leaves nothing.
 set -e
-
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -gt 0 ]; then
-  python eval/test/evaluate_waterbirds.py \
-    --predictions "$@" \
-    --scores scoring/scores_test.json \
-    --train-scores scoring/scores_train.json
-else
-  python eval/test/evaluate_waterbirds.py \
-    --scores scoring/scores_test.json \
-    --train-scores scoring/scores_train.json
-fi
+rm -f scoring/scores_test.json
+python eval/test/evaluate_waterbirds.py --scores scoring/scores_test.json "$@"

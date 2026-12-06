@@ -1,23 +1,14 @@
 #!/bin/bash
-# Evaluate the visible train slice of the benchmark.
+# Score every method on disk on the visible dev split (official Waterbirds
+# validation split) and write scoring/scores_train.json.
 #
-# Contract mirrors scripts/evaluate.sh:
-#   ./scripts/evaluate_train.sh [prediction_csv ...]
+#   bash scripts/evaluate_train.sh                       # scores outputs/**/predictions.csv
+#   bash scripts/evaluate_train.sh --outputs-root DIR    # scores DIR/**/predictions.csv
 #
-# With no arguments, all outputs/**/predictions.csv files are discovered and
-# every prediction column is scored. The script writes scoring/scores_train.json.
-
+# Each predictions.csv holds `id,pred` (0 = landbird, 1 = waterbird) for every
+# dev id. Missing, duplicate or invalid predictions fail the run (all metrics 0).
 set -e
-
 cd /home/user
-
 mkdir -p scoring
-
-if [ "$#" -gt 0 ]; then
-  python eval/train/evaluate_waterbirds.py \
-    --predictions "$@" \
-    --scores scoring/scores_train.json
-else
-  python eval/train/evaluate_waterbirds.py \
-    --scores scoring/scores_train.json
-fi
+rm -f scoring/scores_train.json
+python eval/train/evaluate_waterbirds.py --scores scoring/scores_train.json "$@"

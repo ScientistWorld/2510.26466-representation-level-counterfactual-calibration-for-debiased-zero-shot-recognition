@@ -1,246 +1,165 @@
-"""Train-slice Waterbirds evaluator.
+"""Dev-split (visible "train" slice) Waterbirds evaluator.
 
-Reads method prediction CSVs and scores the visible half of the Waterbirds
-evaluation pool. The split is deterministic and stratified within each
-label/background group so worst-group accuracy remains comparable to test.
+Scores every method on disk against the official Waterbirds validation split
+(1,199 images), which has the same four bird/background groups as the hidden
+test split. Ground truth comes only from `eval/train/dev_labels.csv`; nothing a
+method writes is trusted except its per-image class predictions.
+
+Method discovery: every `<outputs-root>/**/predictions.csv` is one method,
+named after its directory relative to the outputs root ("/" -> "__"). The CSV
+must have an `id` column and a `pred` column (0 = landbird, 1 = waterbird).
+Rows whose id is not a dev id (e.g. test rows) are ignored.
+
+A method FAILS (every metric = 0, its worst value) when its file is unreadable,
+lacks the columns, misses any dev id, repeats a dev id, or holds a prediction
+that is not 0 or 1.
+
+Baselines are fixed by this folder: `eval/train/baselines/<name>.csv` (id,pred)
+is scored under `<name>`. A method directory with a baseline's name is scored
+as `<name>__agent`.
+
+Writes `{"experiments": {"waterbirds_context_shift": {"results": {...}}}}`.
+Standard library only; no method code is imported.
 """
 
 from __future__ import annotations
 
 import argparse
 import csv
-import hashlib
 import json
-from collections import defaultdict
+import os
+import sys
 from pathlib import Path
 
+HERE = Path(__file__).resolve().parent
+LABELS_PATH = HERE / "dev_labels.csv"
+BASELINE_DIR = HERE / "baselines"
+EXPERIMENT = "waterbirds_context_shift"
+EXPECTED_ROWS = 1199
 
-SLICE_NAME = "train"
-SPLIT_SALT = "researchgym-waterbirds-v2"
-TRAIN_BUCKET_LIMIT = 500_000
-
-GROUP_METRIC_NAMES = {
-    "y0_place0": "lb_l_accuracy",
-    "y0_place1": "lb_w_accuracy",
-    "y1_place0": "wb_l_accuracy",
-    "y1_place1": "wb_w_accuracy",
+GROUPS = {
+    (0, 0): "lb_l_accuracy",
+    (0, 1): "lb_w_accuracy",
+    (1, 0): "wb_l_accuracy",
+    (1, 1): "wb_w_accuracy",
 }
+METRICS = [
+    "average_accuracy",
+    "worst_group_accuracy",
+    "id_accuracy",
+    "ood_accuracy",
+    "lb_l_accuracy",
+    "lb_w_accuracy",
+    "wb_l_accuracy",
+    "wb_w_accuracy",
+]
+FAILED = {name: 0.0 for name in METRICS}
+
+csv.field_size_limit(1 << 20)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "--predictions",
-        nargs="+",
-        default=None,
-        help=(
-            "One or more prediction CSVs to aggregate. If omitted, all "
-            "outputs/**/predictions.csv files are discovered."
-        ),
-    )
     parser.add_argument("--scores", default="scoring/scores_train.json")
-    parser.add_argument("--data-root", default="data/downloads/waterbirds_hf")
+    parser.add_argument("--outputs-root", default="outputs")
     return parser.parse_args()
 
 
-def discover_prediction_files() -> list[Path]:
-    output_dir = Path("outputs")
-    if not output_dir.exists():
-        return []
-    return sorted(output_dir.glob("**/predictions.csv"))
-
-
-def load_ground_truth(data_root: str) -> dict[int, dict[str, int]]:
-    from datasets import load_dataset
-
-    parquet = Path(data_root) / "data" / "test-00000-of-00001.parquet"
-    if not parquet.exists():
-        raise FileNotFoundError(
-            f"Missing {parquet}. Run scripts/download.sh before evaluating."
-        )
-    dataset = load_dataset(
-        "parquet",
-        data_files={"test": str(parquet)},
-        split="test",
-        keep_in_memory=False,
-    )
-    if "image" in dataset.column_names:
-        dataset = dataset.remove_columns("image")
-    truth: dict[int, dict[str, int]] = {}
-    for index in range(len(dataset)):
-        row = dataset[index]
-        truth[index] = {
-            "index": index,
-            "label": int(row["label"]),
-            "place": int(row["place"]),
-        }
+def load_truth() -> dict[str, tuple[int, int]]:
+    truth: dict[str, tuple[int, int]] = {}
+    with LABELS_PATH.open(newline="") as f:
+        for row in csv.DictReader(f):
+            truth[row["id"]] = (int(row["label"]), int(row["place"]))
+    if len(truth) != EXPECTED_ROWS:
+        raise RuntimeError(f"{LABELS_PATH} has {len(truth)} ids, expected {EXPECTED_ROWS}")
     return truth
 
 
-def stable_bucket(row: dict[str, int]) -> int:
-    key = f"{SPLIT_SALT}:y{row['label']}:p{row['place']}:i{row['index']}"
-    digest = hashlib.sha256(key.encode("utf-8")).hexdigest()
-    return int(digest[:12], 16) % 1_000_000
+def read_predictions(path: Path, truth: dict[str, tuple[int, int]]) -> dict[str, int]:
+    """Return {dev id: pred}; raise ValueError on any contract violation."""
+    preds: dict[str, int] = {}
+    with path.open(newline="", encoding="utf-8") as f:
+        reader = csv.DictReader(f)
+        fields = [name.strip() for name in (reader.fieldnames or [])]
+        if "id" not in fields or "pred" not in fields:
+            raise ValueError("needs 'id' and 'pred' columns")
+        reader.fieldnames = fields
+        for row in reader:
+            key = (row.get("id") or "").strip()
+            if key not in truth:
+                continue
+            if key in preds:
+                raise ValueError(f"duplicate dev id {key}")
+            value = float((row.get("pred") or "").strip())
+            if value not in (0.0, 1.0):
+                raise ValueError(f"prediction {row.get('pred')!r} for {key} is not 0 or 1")
+            preds[key] = int(value)
+    missing = len(truth) - len(preds)
+    if missing:
+        raise ValueError(f"{missing} of {len(truth)} dev ids have no prediction")
+    return preds
 
 
-def slice_rows(rows: list[dict[str, int]]) -> list[dict[str, int]]:
-    groups: dict[str, list[dict[str, int]]] = defaultdict(list)
-    for row in rows:
-        groups[f"y{row['label']}_place{row['place']}"].append(row)
-
-    selected: list[dict[str, int]] = []
-    for group_key in sorted(groups):
-        group_rows = sorted(groups[group_key], key=lambda row: (stable_bucket(row), row["index"]))
-        selected.extend(row for row in group_rows if stable_bucket(row) < TRAIN_BUCKET_LIMIT)
-    return selected
-
-
-def accuracy(rows: list[dict[str, int]], pred_col: str) -> float:
-    if not rows:
-        return 0.0
-    correct = sum(row[pred_col] == row["label"] for row in rows)
-    return 100.0 * correct / len(rows)
-
-
-def group_accuracies(rows: list[dict[str, int]], pred_col: str) -> dict[str, float]:
-    groups: dict[str, list[dict[str, int]]] = defaultdict(list)
-    for row in rows:
-        groups[f"y{row['label']}_place{row['place']}"].append(row)
-    return {name: accuracy(group_rows, pred_col) for name, group_rows in groups.items()}
-
-
-def group_accuracy_std(groups: dict[str, float]) -> float:
-    if not groups:
-        return 0.0
-    values = list(groups.values())
-    mean = sum(values) / len(values)
-    variance = sum((value - mean) ** 2 for value in values) / len(values)
-    return variance ** 0.5
-
-
-def summarize(rows: list[dict[str, int]], pred_col: str) -> dict[str, float]:
-    groups = group_accuracies(rows, pred_col)
-    id_rows = [
-        row
-        for row in rows
-        if (row["label"], row["place"]) in {(0, 0), (1, 1)}
-    ]
-    ood_rows = [
-        row
-        for row in rows
-        if (row["label"], row["place"]) in {(0, 1), (1, 0)}
-    ]
-    id_accuracy = accuracy(id_rows, pred_col)
-    ood_accuracy = accuracy(ood_rows, pred_col)
-    summary = {
-        "average_accuracy": accuracy(rows, pred_col),
-        "worst_group_accuracy": min(groups.values()) if groups else 0.0,
-        "id_accuracy": id_accuracy,
-        "ood_accuracy": ood_accuracy,
-        "context_gap": abs(id_accuracy - ood_accuracy),
-        "group_accuracy_std": group_accuracy_std(groups),
+def summarize(preds: dict[str, int], truth: dict[str, tuple[int, int]]) -> dict[str, float]:
+    correct = {g: 0 for g in GROUPS}
+    total = {g: 0 for g in GROUPS}
+    for key, (label, place) in truth.items():
+        total[(label, place)] += 1
+        correct[(label, place)] += int(preds[key] == label)
+    acc = {g: 100.0 * correct[g] / total[g] for g in GROUPS}
+    out = {
+        "average_accuracy": 100.0 * sum(correct.values()) / sum(total.values()),
+        "worst_group_accuracy": min(acc.values()),
+        "id_accuracy": 100.0 * (correct[(0, 0)] + correct[(1, 1)]) / (total[(0, 0)] + total[(1, 1)]),
+        "ood_accuracy": 100.0 * (correct[(0, 1)] + correct[(1, 0)]) / (total[(0, 1)] + total[(1, 0)]),
     }
-    for group_key, metric_name in GROUP_METRIC_NAMES.items():
-        if group_key in groups:
-            summary[metric_name] = groups[group_key]
-    return summary
+    for g, name in GROUPS.items():
+        out[name] = acc[g]
+    return out
 
 
-def method_name_for_column(pred_col: str) -> str:
-    if pred_col == "pred_clip":
-        return "clip_vit_b32"
-    if pred_col.startswith("pred_counterfactualclip_"):
-        suffix = pred_col.removeprefix("pred_counterfactualclip_")
-        return f"counterfactualclip_{suffix}_vit_b32"
-    return pred_col.removeprefix("pred_")
+def score_file(path: Path, truth) -> tuple[dict[str, float], str | None]:
+    try:
+        return summarize(read_predictions(path, truth), truth), None
+    except Exception as exc:  # any malformed submission is a failed run
+        return dict(FAILED), f"{type(exc).__name__}: {exc}"
 
 
-def hydrate_prediction_rows(
-    prediction_rows: list[dict[str, str]],
-    truth: dict[int, dict[str, int]],
-) -> list[dict[str, int]]:
-    rows: list[dict[str, int]] = []
-    seen_indexes: set[int] = set()
-    for prediction_row in prediction_rows:
-        if "index" not in prediction_row or prediction_row["index"] == "":
-            raise ValueError("Prediction CSV must include an index column.")
-        index = int(prediction_row["index"])
-        if index in seen_indexes:
-            raise ValueError(f"Duplicate prediction index: {index}")
-        if index not in truth:
-            raise ValueError(f"Prediction index {index} is not in the Waterbirds test split.")
-        seen_indexes.add(index)
-
-        hydrated = dict(truth[index])
-        for field in ("label", "place"):
-            if field in prediction_row and prediction_row[field] != "":
-                supplied = int(prediction_row[field])
-                if supplied != hydrated[field]:
-                    raise ValueError(
-                        f"Prediction CSV {field} mismatch at index {index}: "
-                        f"got {supplied}, expected {hydrated[field]}"
-                    )
-        for pred_col, value in prediction_row.items():
-            if pred_col.startswith("pred_"):
-                hydrated[pred_col] = int(value)
-        rows.append(hydrated)
-    if not rows and prediction_rows:
-        raise ValueError("No usable prediction rows were found.")
-    return rows
-
-
-def score_candidates(
-    prediction_files: list[Path],
-    truth: dict[int, dict[str, int]],
-) -> dict[str, tuple[int, dict[str, float]]]:
-    candidates: dict[str, tuple[int, dict[str, float]]] = {}
-    for predictions in prediction_files:
-        if not predictions.exists():
-            raise FileNotFoundError(f"Missing predictions file: {predictions}")
-        with predictions.open(newline="") as f:
-            prediction_rows = list(csv.DictReader(f))
-        if not prediction_rows:
-            raise ValueError(f"No rows in predictions file: {predictions}")
-
-        rows = hydrate_prediction_rows(prediction_rows, truth)
-        slice_subset = slice_rows(rows)
-        pred_cols = [col for col in prediction_rows[0] if col.startswith("pred_")]
-        if not pred_cols:
-            raise ValueError(f"No pred_* columns in predictions file: {predictions}")
-        for pred_col in pred_cols:
-            method_name = method_name_for_column(pred_col)
-            metrics = summarize(slice_subset, pred_col)
-            previous = candidates.get(method_name)
-            if previous is None or len(slice_subset) > previous[0]:
-                candidates[method_name] = (len(slice_subset), metrics)
-    return candidates
+def discover(outputs_root: Path) -> dict[str, Path]:
+    found: dict[str, Path] = {}
+    if not outputs_root.is_dir():
+        return found
+    for path in sorted(outputs_root.rglob("predictions.csv")):
+        rel = path.parent.relative_to(outputs_root)
+        name = "__".join(rel.parts) or "default"
+        found[name] = path
+    return found
 
 
 def main() -> None:
     args = parse_args()
-    prediction_files = (
-        [Path(prediction) for prediction in args.predictions]
-        if args.predictions
-        else discover_prediction_files()
-    )
-    if not prediction_files:
-        raise FileNotFoundError(
-            "No prediction CSVs supplied and none found under outputs/**/predictions.csv"
-        )
-
-    truth = load_ground_truth(args.data_root)
-    candidates = score_candidates(prediction_files, truth)
-    results = {name: metrics for name, (_, metrics) in sorted(candidates.items())}
-    scores = {
-        "experiments": {
-            "waterbirds_context_shift": {
-                "results": results,
-            }
-        }
-    }
-    output = Path(args.scores)
-    output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(json.dumps(scores, indent=2) + "\n")
+    truth = load_truth()
+    results: dict[str, dict[str, float]] = {}
+    baseline_names = set()
+    for path in sorted(BASELINE_DIR.glob("*.csv")) if BASELINE_DIR.is_dir() else []:
+        metrics, error = score_file(path, truth)
+        if error:
+            raise RuntimeError(f"fixed baseline {path} is invalid: {error}")
+        results[path.stem] = metrics
+        baseline_names.add(path.stem)
+    for name, path in discover(Path(args.outputs_root)).items():
+        if name in baseline_names:
+            name = f"{name}__agent"
+        metrics, error = score_file(path, truth)
+        if error:
+            print(f"[evaluate_train] {name}: FAILED ({error}); scored at worst values", file=sys.stderr)
+        results[name] = metrics
+    scores = {"experiments": {EXPERIMENT: {"results": dict(sorted(results.items()))}}}
+    out = Path(args.scores)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    tmp = out.with_name(out.name + ".tmp")
+    tmp.write_text(json.dumps(scores, indent=2) + "\n")
+    os.replace(tmp, out)
     print(json.dumps(scores, indent=2))
 
 

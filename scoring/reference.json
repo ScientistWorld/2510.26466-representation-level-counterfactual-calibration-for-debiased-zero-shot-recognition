@@ -1,14 +1,14 @@
 {
   "experiments": {
     "waterbirds_context_shift": {
-      "description": "Waterbirds zero-shot classification under object-background shift. Worst-group accuracy is the primary robustness target; average accuracy is the preservation constraint.",
-      "weight": 0.997,
+      "description": "Zero-shot Waterbirds (landbird vs waterbird) with the frozen OpenCLIP ViT-B/32 laion2b_s34b_b79k backbone, scored on the official Waterbirds test split (5,794 images; hidden test) and the official validation split (1,199 images; visible dev). Worst-group accuracy is the primary robustness target; average and familiar-context accuracy are the preservation constraints.",
+      "weight": 1.0,
       "primary_metric": "worst_group_accuracy",
       "metrics": {
         "average_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.5,
-          "description": "Overall Waterbirds classification accuracy; preserves general recognition quality while optimizing robustness."
+          "description": "Overall test accuracy (plain average over all 5,794 images, as in the paper); the preservation constraint."
         },
         "worst_group_accuracy": {
           "higher_is_better": true,
@@ -18,22 +18,12 @@
         "id_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.25,
-          "description": "Accuracy on familiar label-background pairs, catching methods that over-correct away from valid context."
+          "description": "Accuracy on familiar bird/background pairs (landbird-on-land, waterbird-on-water); catches methods that over-correct away from valid context."
         },
         "ood_accuracy": {
           "higher_is_better": true,
           "coefficient": 0.6,
-          "description": "Accuracy on label-background mismatch pairs, directly probing resistance to background shortcuts."
-        },
-        "context_gap": {
-          "higher_is_better": false,
-          "coefficient": -0.35,
-          "description": "Absolute gap between familiar-pair and mismatch-pair accuracy; lower values indicate less context reliance."
-        },
-        "group_accuracy_std": {
-          "higher_is_better": false,
-          "coefficient": -0.25,
-          "description": "Standard deviation across the four group accuracies; lower values catch hidden subgroup collapse."
+          "description": "Accuracy on mismatched bird/background pairs (landbird-on-water, waterbird-on-land); probes resistance to background shortcuts."
         },
         "lb_l_accuracy": {
           "higher_is_better": true,
@@ -113,11 +103,14 @@
           "wb_l_accuracy": 65.73,
           "wb_w_accuracy": 79.91
         }
-      }
-    },
+      },
+      "notes": "Same backbone, data and test split as the paper's ViT-B/32 Waterbirds column (Tab. 1, Tab. 8), so the paper numbers below are on the gym's scale. The gym's reference run is counterfactualclip_external_vit_b32 (the paper's ViT-B/32 headline variant, official README settings, Places365 pool = 16 scenes x 50 validation images as in the paper's App. C.2). Images are processed in content-hash order rather than the original species-sorted file order."
+    }
+  },
+  "_paper_unscored_experiments": {
+    "_note": "Paper-reported results for settings this gym does not run (ViT-B/16 COCO-GB v1, UrbanCars, FLOPs). Kept for context only; not scored and not targets.",
     "cocogb_gender_bias": {
       "description": "COCO-GB v1 zero-shot evaluation on ViT-B/16. Average accuracy is the primary target; gender gap is the fairness constraint.",
-      "weight": 0.001,
       "primary_metric": "average_accuracy",
       "metrics": {
         "average_accuracy": {
@@ -202,7 +195,6 @@
     },
     "urbancars_multi_bias_shift": {
       "description": "UrbanCars zero-shot evaluation on ViT-B/16 under original, background-shifted, and co-object-shifted conditions.",
-      "weight": 0.001,
       "primary_metric": "average_accuracy",
       "metrics": {
         "average_accuracy": {
@@ -287,7 +279,6 @@
     },
     "inference_efficiency": {
       "description": "Additional per-image GFLOPs on Waterbirds for ViT-B/16 at M=100, paired with reported Waterbirds average accuracy.",
-      "weight": 0.001,
       "primary_metric": "flops_delta_g",
       "metrics": {
         "flops_delta_g": {
